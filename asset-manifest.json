@@ -4,7 +4,7 @@
     "name": "OrbitControls"
   },
   "index.html": {
-    "file": "assets/main-Du0WFc3z.js",
+    "file": "assets/main-DpRj70Bw.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
@@ -15,7 +15,7 @@
       "src/core/photo-depth-generation.js"
     ],
     "css": [
-      "assets/main-DEn56joG.css"
+      "assets/main-oyNG2j32.css"
     ]
   },
   "share.html": {

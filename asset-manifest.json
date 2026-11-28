@@ -1,39 +1,39 @@
 {
-  "_OrbitControls-DzNPtjnf.js": {
-    "file": "assets/OrbitControls-DzNPtjnf.js",
+  "_OrbitControls-Cvq2nCWp.js": {
+    "file": "assets/OrbitControls-Cvq2nCWp.js",
     "name": "OrbitControls"
   },
   "index.html": {
-    "file": "assets/main-DpRj70Bw.js",
+    "file": "assets/main-DHjHPmTY.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-DzNPtjnf.js"
+      "_OrbitControls-Cvq2nCWp.js"
     ],
     "dynamicImports": [
       "src/core/photo-depth-generation.js"
     ],
     "css": [
-      "assets/main-oyNG2j32.css"
+      "assets/main-BnKMGp_Y.css"
     ]
   },
   "share.html": {
-    "file": "assets/share-CyrWfeLZ.js",
+    "file": "assets/share-kQMVSbLN.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-DzNPtjnf.js"
+      "_OrbitControls-Cvq2nCWp.js"
     ]
   },
   "src/core/photo-depth-generation.js": {
-    "file": "assets/photo-depth-generation-Bmsxi5H3.js",
+    "file": "assets/photo-depth-generation-CXdsldL-.js",
     "name": "photo-depth-generation",
     "src": "src/core/photo-depth-generation.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-DzNPtjnf.js"
+      "_OrbitControls-Cvq2nCWp.js"
     ]
   }
 }

@@ -1,31 +1,31 @@
 {
-  "_OrbitControls-Bz8bfoNG.js": {
-    "file": "assets/OrbitControls-Bz8bfoNG.js",
+  "_OrbitControls-DIZFQqov.js": {
+    "file": "assets/OrbitControls-DIZFQqov.js",
     "name": "OrbitControls",
     "isDynamicEntry": true
   },
   "index.html": {
-    "file": "assets/main-B_vbiHmE.js",
+    "file": "assets/main-CkDmpOy9.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-Bz8bfoNG.js"
+      "_OrbitControls-DIZFQqov.js"
     ],
     "dynamicImports": [
-      "_OrbitControls-Bz8bfoNG.js"
+      "_OrbitControls-DIZFQqov.js"
     ],
     "css": [
       "assets/main-CTnGJuB-.css"
     ]
   },
   "share.html": {
-    "file": "assets/share-0jFNm-Nf.js",
+    "file": "assets/share-3UkBEhH7.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-Bz8bfoNG.js"
+      "_OrbitControls-DIZFQqov.js"
     ]
   }
 }

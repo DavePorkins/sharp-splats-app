@@ -7,7 +7,7 @@
     <link rel="icon" href="./SharpSplats.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-DhoBAddG.js"></script>
+    <script type="module" crossorigin src="./assets/main-VZITHYwa.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DyRgVPCu.js">
     <link rel="stylesheet" crossorigin href="./assets/main-B2I2PMKc.css">
   </head>
@@ -17,26 +17,26 @@
       <div class="vr-launcher-card">
         <h1 id="vr-launch-title">Sharper Splats</h1>
         <div class="vr-launcher-primary">
-          <button id="launcher-vr" type="button" disabled>VR starten</button>
+          <button id="launcher-vr" data-i18n type="button" disabled>VR starten</button>
           <button id="launcher-passthrough" type="button" aria-label="Passthrough (AR)" title="Passthrough (AR)" aria-pressed="false" hidden>AR</button>
         </div>
         <div class="vr-launcher-actions">
-          <button id="launcher-reload" type="button">Neu laden</button>
+          <button id="launcher-reload" data-i18n type="button">Neu laden</button>
           <div id="launcher-xr-graphics"></div>
-          <button id="launcher-desktop" type="button" aria-controls="app">Desktop-Ansicht</button>
+          <button id="launcher-desktop" data-i18n type="button" aria-controls="app">Desktop-Ansicht</button>
         </div>
         <p id="launcher-notice" role="status" hidden></p>
       </div>
     </section>
     <div id="app" hidden></div>
     <template id="photo-generator-template">
-      <section class="settings-section photo-generator" aria-label="Foto-Generator">
-        <label>3D-Generator-Modell <select data-generation-model></select></label>
-        <label data-depth-quality hidden>On-Device Qualität <select data-depth-preset></select></label>
-        <label data-depth-edges hidden>Kanten <select data-depth-edge-mode></select></label>
-        <button type="button" class="primary" data-generate-photo hidden>Foto → 3D-Splat erzeugen</button>
+      <section class="settings-section photo-generator" aria-label="Foto-Generator" data-i18n-attrs>
+        <label data-i18n>3D-Generator-Modell <select data-generation-model></select></label>
+        <label data-i18n data-depth-quality hidden>On-Device Qualität <select data-depth-preset></select></label>
+        <label data-i18n data-depth-edges hidden>Kanten <select data-depth-edge-mode></select></label>
+        <button type="button" class="primary" data-generate-photo data-i18n hidden>Foto → 3D-Splat erzeugen</button>
         <p class="file-hint" data-generation-status role="status" hidden></p>
       </section>
-    </template>
+    </template>
   </body>
 </html>

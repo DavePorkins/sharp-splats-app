@@ -3,16 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111715" />
+    <meta name="theme-color" content="#0c0f14" />
     <link rel="icon" href="./SharpSplats.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
-    <title>Sharp Splats</title>
-    <script type="module" crossorigin src="./assets/main-CffW1caN.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-LIJb8VeH.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BnKMGp_Y.css">
+    <title>Sharper Splats</title>
+    <script type="module" crossorigin src="./assets/main-CzaYOjnC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls--hqVXImA.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-VF-WbunR.css">
   </head>
   <body>
-    <div id="app"></div>
+    <section id="vr-launcher" aria-labelledby="launcher-title">
+      <div class="vr-launcher-card">
+        <h1 id="launcher-title">Sharper Splats</h1>
+        <div class="vr-launcher-primary">
+          <button id="launcher-vr" type="button" disabled>VR starten</button>
+          <button id="launcher-passthrough" type="button" aria-label="Passthrough (AR)" title="Passthrough (AR)" aria-pressed="false" hidden>AR</button>
+        </div>
+        <div class="vr-launcher-actions">
+          <button id="launcher-reload" type="button">Neu laden</button>
+          <div id="launcher-xr-graphics"></div>
+          <button id="launcher-desktop" type="button" aria-controls="app">Desktop-Ansicht</button>
+        </div>
+        <p id="launcher-notice" role="status" hidden></p>
+      </div>
+    </section>
+    <div id="app" hidden></div>
     <template id="photo-generator-template">
       <section class="settings-section photo-generator" aria-label="Foto-Generator">
         <label>3D-Generator-Modell <select data-generation-model></select></label>

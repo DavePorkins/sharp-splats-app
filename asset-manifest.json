@@ -1,27 +1,27 @@
 {
-  "_OrbitControls-CyPWvA6J.js": {
-    "file": "assets/OrbitControls-CyPWvA6J.js",
+  "_OrbitControls-CuteGkvp.js": {
+    "file": "assets/OrbitControls-CuteGkvp.js",
     "name": "OrbitControls"
   },
   "index.html": {
-    "file": "assets/main-Dlfc3dAi.js",
+    "file": "assets/main-DmuGeMM7.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-CyPWvA6J.js"
+      "_OrbitControls-CuteGkvp.js"
     ],
     "css": [
       "assets/main-CI28T2A1.css"
     ]
   },
   "share.html": {
-    "file": "assets/share-Ct_qBFD_.js",
+    "file": "assets/share-DIvMrK3P.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-CyPWvA6J.js"
+      "_OrbitControls-CuteGkvp.js"
     ]
   }
 }

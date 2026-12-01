@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="background" cx=".49" cy=".43" r=".69">
+      <stop stop-color="#23263f"/>
+      <stop offset="1" stop-color="#0c0f14"/>
+    </radialGradient>
+    <radialGradient id="violet">
+      <stop stop-color="#f0e2ff"/>
+      <stop offset=".37" stop-color="#bd96ff" stop-opacity=".91"/>
+      <stop offset=".72" stop-color="#986eff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#986eff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink">
+      <stop stop-color="#fff5e3"/>
+      <stop offset=".35" stop-color="#ffc0d5" stop-opacity=".94"/>
+      <stop offset=".74" stop-color="#ff89b7" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#ff89b7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint">
+      <stop stop-color="#eafff3"/>
+      <stop offset=".36" stop-color="#a1eed5" stop-opacity=".92"/>
+      <stop offset=".73" stop-color="#62d9ce" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#62d9ce" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#eef6ff"/>
+      <stop offset=".35" stop-color="#9fceff" stop-opacity=".91"/>
+      <stop offset=".76" stop-color="#74a2ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#74a2ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h512v512H0z"/>
+  <ellipse cx="227" cy="301" rx="120" ry="55" transform="rotate(-27 227 301)" fill="url(#blue)"/>
+  <ellipse cx="264" cy="248" rx="129" ry="66" transform="rotate(-49 264 248)" fill="url(#violet)"/>
+  <ellipse cx="210" cy="226" rx="91" ry="50" transform="rotate(29 210 226)" fill="url(#pink)"/>
+  <ellipse cx="304" cy="266" rx="98" ry="46" transform="rotate(-32 304 266)" fill="url(#mint)"/>
+  <ellipse cx="262" cy="194" rx="51" ry="23" transform="rotate(-56 262 194)" fill="url(#pink)"/>
+  <ellipse cx="319" cy="324" rx="45" ry="21" transform="rotate(-29 319 324)" fill="url(#violet)"/>
+  <ellipse cx="338" cy="182" rx="31" ry="15" transform="rotate(-39 338 182)" fill="url(#blue)"/>
+  <ellipse cx="163" cy="285" rx="37" ry="18" transform="rotate(21 163 285)" fill="url(#pink)"/>
+  <ellipse cx="207" cy="342" rx="44" ry="19" transform="rotate(-30 207 342)" fill="url(#blue)"/>
+</svg>

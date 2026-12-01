@@ -1,0 +1,12 @@
+{
+  "name": "Sharper Splats",
+  "short_name": "Sharper Splats",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#0c0f14",
+  "background_color": "#0c0f14",
+  "icons": [
+    { "src": "./app-icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" }
+  ]
+}

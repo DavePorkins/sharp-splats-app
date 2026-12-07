@@ -1,73 +1,73 @@
 {
-  "_OrbitControls-ulXaPOPI.js": {
-    "file": "assets/OrbitControls-ulXaPOPI.js",
+  "_OrbitControls-C6mzaVZC.js": {
+    "file": "assets/OrbitControls-C6mzaVZC.js",
     "name": "OrbitControls"
   },
-  "_radix-adapter-DX_4oBqf.js": {
-    "file": "assets/radix-adapter-DX_4oBqf.js",
+  "_radix-adapter-BsMBnljm.js": {
+    "file": "assets/radix-adapter-BsMBnljm.js",
     "name": "radix-adapter",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-ulXaPOPI.js"
+      "_OrbitControls-C6mzaVZC.js"
     ]
   },
-  "_voxel-scene-object-Ly_5-aDS.js": {
-    "file": "assets/voxel-scene-object-Ly_5-aDS.js",
+  "_voxel-scene-object-D6BjHra9.js": {
+    "file": "assets/voxel-scene-object-D6BjHra9.js",
     "name": "voxel-scene-object",
     "imports": [
-      "_OrbitControls-ulXaPOPI.js"
+      "_OrbitControls-C6mzaVZC.js"
     ],
     "dynamicImports": [
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js"
     ]
   },
   "index.html": {
-    "file": "assets/main-Bvix0zcA.js",
+    "file": "assets/main-C7wtLXHk.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-ulXaPOPI.js",
-      "_radix-adapter-DX_4oBqf.js",
-      "_voxel-scene-object-Ly_5-aDS.js"
+      "_OrbitControls-C6mzaVZC.js",
+      "_radix-adapter-BsMBnljm.js",
+      "_voxel-scene-object-D6BjHra9.js"
     ],
     "dynamicImports": [
-      "_radix-adapter-DX_4oBqf.js",
+      "_radix-adapter-BsMBnljm.js",
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
-      "_radix-adapter-DX_4oBqf.js"
+      "_radix-adapter-BsMBnljm.js"
     ],
     "css": [
       "assets/main-DYJVWfQC.css"
     ]
   },
   "mr-lab.html": {
-    "file": "assets/mrLab-DW6XfewI.js",
+    "file": "assets/mrLab-C97b2r_Y.js",
     "name": "mrLab",
     "src": "mr-lab.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-ulXaPOPI.js",
-      "_voxel-scene-object-Ly_5-aDS.js"
+      "_OrbitControls-C6mzaVZC.js",
+      "_voxel-scene-object-D6BjHra9.js"
     ]
   },
   "share.html": {
-    "file": "assets/share-CHKqhADz.js",
+    "file": "assets/share-DEfpxKYB.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-ulXaPOPI.js",
-      "_radix-adapter-DX_4oBqf.js"
+      "_OrbitControls-C6mzaVZC.js",
+      "_radix-adapter-BsMBnljm.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-7Q-oSgDy.js",
+    "file": "assets/voxel-gpu-clay-mesh-hWmjbevf.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-ulXaPOPI.js",
-      "_voxel-scene-object-Ly_5-aDS.js"
+      "_OrbitControls-C6mzaVZC.js",
+      "_voxel-scene-object-D6BjHra9.js"
     ]
   }
 }

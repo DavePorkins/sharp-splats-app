@@ -77,9 +77,9 @@
     @media (max-width: 760px) { .lab-layout { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 450px) { .actions { display: grid; } }
   </style>
-  <script type="module" crossorigin src="./assets/mrLab-Daefbaop.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-ClYBVLG-.js">
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-Bz-G4ThO.js">
+  <script type="module" crossorigin src="./assets/mrLab-BlWGODjh.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-C5Fr6gn8.js">
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CBVjVIGF.js">
 </head>
 <body>
   <header>
@@ -95,18 +95,18 @@
     <div class="xr-settings" role="group" aria-label="XR-Grafikeinstellungen">
       <label class="xr-setting" for="backend-select">Renderer
         <select id="backend-select">
-          <option value="webgpu">WebGPU (Standard)</option>
-          <option value="webgl2">WebGL2 (Live-Raum-Depth)</option>
+          <option value="webgpu">WebGPU (Standard · Quest 3: bis 1680 px)</option>
+          <option value="webgl2">WebGL2 (Live-Tiefe und Mesh · Quest 3: ca. 2048 px)</option>
         </select>
       </label>
-      <label class="xr-setting" for="resolution-select">XR-Auflösung
+      <label class="xr-setting" for="resolution-select">XR-Auflösung (angefordert)
         <select id="resolution-select">
           <option value="1">100 % (Standard)</option>
-          <option value="1.25" selected>125 % (~2048 px · Scharf)</option>
-          <option value="1.4">140 % (Ultra)</option>
+          <option value="1.25" selected>125 %</option>
+          <option value="1.4">140 %</option>
         </select>
       </label>
-      <label class="xr-check" for="msaa-toggle"><input id="msaa-toggle" type="checkbox"> 4× MSAA</label>
+      <label class="xr-check" for="msaa-toggle"><input id="msaa-toggle" type="checkbox" checked> 4× MSAA</label>
     </div>
     <p id="session-message" role="status">WebXR und Renderer werden geprüft …</p>
     <div class="lab-layout">

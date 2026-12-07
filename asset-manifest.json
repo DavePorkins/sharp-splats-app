@@ -1,42 +1,43 @@
 {
-  "_OrbitControls-LQ9uX4wR.js": {
-    "file": "assets/OrbitControls-LQ9uX4wR.js",
+  "_OrbitControls-PyCBwY3N.js": {
+    "file": "assets/OrbitControls-PyCBwY3N.js",
     "name": "OrbitControls",
     "isDynamicEntry": true
   },
   "index.html": {
-    "file": "assets/main-DNW1fxdk.js",
+    "file": "assets/main-CTACsuVe.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-LQ9uX4wR.js"
+      "_OrbitControls-PyCBwY3N.js"
     ],
     "dynamicImports": [
-      "_OrbitControls-LQ9uX4wR.js",
+      "_OrbitControls-PyCBwY3N.js",
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
-      "_OrbitControls-LQ9uX4wR.js"
+      "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
+      "_OrbitControls-PyCBwY3N.js"
     ],
     "css": [
       "assets/main-DYJVWfQC.css"
     ]
   },
   "share.html": {
-    "file": "assets/share-DtHNurUI.js",
+    "file": "assets/share-D2Ohi6Sp.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
-      "_OrbitControls-LQ9uX4wR.js"
+      "_OrbitControls-PyCBwY3N.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-DvxdA3nC.js",
+    "file": "assets/voxel-gpu-clay-mesh-B3mCvIMK.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-LQ9uX4wR.js",
+      "_OrbitControls-PyCBwY3N.js",
       "index.html"
     ]
   }

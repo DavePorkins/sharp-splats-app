@@ -1,6 +1,6 @@
 {
-  "_GLTFLoader-DxwGDWlB.js": {
-    "file": "assets/GLTFLoader-DxwGDWlB.js",
+  "_GLTFLoader-BeUSqz50.js": {
+    "file": "assets/GLTFLoader-BeUSqz50.js",
     "name": "GLTFLoader",
     "imports": [
       "_OrbitControls-B2ihnVE4.js"
@@ -13,8 +13,8 @@
     "file": "assets/OrbitControls-B2ihnVE4.js",
     "name": "OrbitControls"
   },
-  "_radix-adapter-CaOQmNhN.js": {
-    "file": "assets/radix-adapter-CaOQmNhN.js",
+  "_radix-adapter-CA3PMwgn.js": {
+    "file": "assets/radix-adapter-CA3PMwgn.js",
     "name": "radix-adapter",
     "isDynamicEntry": true,
     "imports": [
@@ -22,52 +22,52 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-C6Vfdhyg.js",
+    "file": "assets/main-DGatPjL7.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_OrbitControls-B2ihnVE4.js",
-      "_radix-adapter-CaOQmNhN.js",
-      "_GLTFLoader-DxwGDWlB.js"
+      "_radix-adapter-CA3PMwgn.js",
+      "_GLTFLoader-BeUSqz50.js"
     ],
     "dynamicImports": [
-      "_radix-adapter-CaOQmNhN.js",
+      "_radix-adapter-CA3PMwgn.js",
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
-      "_radix-adapter-CaOQmNhN.js"
+      "_radix-adapter-CA3PMwgn.js"
     ],
     "css": [
       "assets/main-DYJVWfQC.css"
     ]
   },
   "mr-lab.html": {
-    "file": "assets/mrLab-CQs8ZU6N.js",
+    "file": "assets/mrLab-BQlT_Cj6.js",
     "name": "mrLab",
     "src": "mr-lab.html",
     "isEntry": true,
     "imports": [
       "_OrbitControls-B2ihnVE4.js",
-      "_GLTFLoader-DxwGDWlB.js"
+      "_GLTFLoader-BeUSqz50.js"
     ]
   },
   "share.html": {
-    "file": "assets/share-BK4A4Gf4.js",
+    "file": "assets/share-DHH6ssRn.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
       "_OrbitControls-B2ihnVE4.js",
-      "_radix-adapter-CaOQmNhN.js"
+      "_radix-adapter-CA3PMwgn.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-D59lsoq0.js",
+    "file": "assets/voxel-gpu-clay-mesh-Cw4HRjLQ.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
       "_OrbitControls-B2ihnVE4.js",
-      "_GLTFLoader-DxwGDWlB.js"
+      "_GLTFLoader-BeUSqz50.js"
     ]
   }
 }

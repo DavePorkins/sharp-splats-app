@@ -37,9 +37,23 @@
     button { color: #edf5ff; background: #253348; cursor: pointer; }
     button:not(:disabled):hover, header a:hover { background: #30455f; }
     button:disabled { opacity: 0.63; cursor: default; }
-    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #9bddff; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible, summary:focus-visible,
+    select:focus-visible, .xr-check:has(:focus-visible) { outline: 2px solid #9bddff; outline-offset: 3px; }
     main { padding-bottom: 30px; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .xr-settings { display: flex; align-items: end; gap: 8px 12px; flex-wrap: wrap; margin-top: 10px; }
+    .xr-setting { display: grid; gap: 3px; color: #b9c9dc; font-size: .86rem; }
+    .xr-setting select, .xr-check {
+      min-height: 44px;
+      padding: 7px 10px;
+      border: 1px solid #45566d;
+      border-radius: 9px;
+      background: #192330;
+      color: #edf5ff;
+      font: inherit;
+    }
+    .xr-check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-size: .86rem; }
+    .xr-check input { width: 18px; height: 18px; margin: 0; accent-color: #b6dcf6; }
     #start-ar { background: #b6dcf6; color: #142638; border-color: #b6dcf6; }
     #start-ar:not(:disabled):hover { background: #d3ecfc; }
     #session-message { color: #b9c9dc; margin: 10px 0 16px; }
@@ -63,9 +77,9 @@
     @media (max-width: 760px) { .lab-layout { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 450px) { .actions { display: grid; } }
   </style>
-  <script type="module" crossorigin src="./assets/mrLab-C97b2r_Y.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-C6mzaVZC.js">
-  <link rel="modulepreload" crossorigin href="./assets/voxel-scene-object-D6BjHra9.js">
+  <script type="module" crossorigin src="./assets/mrLab-KhU0kv0g.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-D4Ygf_-1.js">
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DE11MZUC.js">
 </head>
 <body>
   <header>
@@ -76,6 +90,22 @@
     <div class="actions">
       <button id="start-ar" type="button" disabled>In MR starten (Passthrough)</button>
       <button id="start-vr" type="button" disabled>In VR starten (ohne Passthrough)</button>
+    </div>
+    <div class="xr-settings" role="group" aria-label="XR-Grafikeinstellungen">
+      <label class="xr-setting" for="backend-select">Renderer
+        <select id="backend-select">
+          <option value="webgpu">WebGPU (Standard)</option>
+          <option value="webgl2">WebGL2 (Live-Raum-Depth)</option>
+        </select>
+      </label>
+      <label class="xr-setting" for="resolution-select">XR-Auflösung
+        <select id="resolution-select">
+          <option value="1">100 % (Standard)</option>
+          <option value="1.25" selected>125 % (~2048 px · Scharf)</option>
+          <option value="1.4">140 % (Ultra)</option>
+        </select>
+      </label>
+      <label class="xr-check" for="msaa-toggle"><input id="msaa-toggle" type="checkbox"> 4× MSAA</label>
     </div>
     <p id="session-message" role="status">WebXR und Renderer werden geprüft …</p>
     <div class="lab-layout">

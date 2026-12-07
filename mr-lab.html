@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111822">
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+  <title>Sharper Splats · MR-Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      color: #e9f1fb;
+      background: #111822;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main { width: min(1120px, 100%); margin-inline: auto; padding-inline: clamp(16px, 4vw, 42px); }
+    header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-block: 20px; }
+    h1 { font-size: clamp(1.25rem, 3.5vw, 1.7rem); margin: 0; letter-spacing: -0.035em; }
+    h2 { font-size: 1rem; margin: 0; }
+    a { color: #a9ccf1; }
+    button, header a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #45566d;
+      font: inherit;
+      font-weight: 650;
+      text-align: center;
+    }
+    header a { text-decoration: none; }
+    button { color: #edf5ff; background: #253348; cursor: pointer; }
+    button:not(:disabled):hover, header a:hover { background: #30455f; }
+    button:disabled { opacity: 0.63; cursor: default; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #9bddff; outline-offset: 3px; }
+    main { padding-bottom: 30px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    #start-ar { background: #b6dcf6; color: #142638; border-color: #b6dcf6; }
+    #start-ar:not(:disabled):hover { background: #d3ecfc; }
+    #session-message { color: #b9c9dc; margin: 10px 0 16px; }
+    .lab-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .card { border: 1px solid #354459; border-radius: 14px; background: #192330; overflow: hidden; }
+    .caps { padding: 16px; }
+    .caps h2 { margin-bottom: 12px; }
+    dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 7px 8px; margin: 0 0 14px; font-size: .89rem; }
+    dt { color: #b9c9dc; overflow-wrap: anywhere; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .depth-note { margin: 0 0 12px; color: #b9c9dc; font-size: .86rem; }
+    .diagnostic-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #copy-result { font-size: .84rem; color: #b1dbed; }
+    details { margin-top: 12px; font-size: .85rem; }
+    summary { cursor: pointer; color: #b9c9dc; }
+    pre { overflow: auto; max-height: 240px; padding: 10px; background: #111822; border-radius: 8px; }
+    #preview { position: relative; height: clamp(260px, 52vw, 490px); touch-action: none; background: #182332; }
+    #preview canvas { width: 100%; height: 100%; display: block; }
+    .preview-header { padding: 12px 16px; border-bottom: 1px solid #354459; }
+    .preview-header p { margin: 1px 0 0; color: #b9c9dc; font-size: .84rem; }
+    @media (max-width: 760px) { .lab-layout { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 450px) { .actions { display: grid; } }
+  </style>
+  <script type="module" crossorigin src="./assets/mrLab-DW6XfewI.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/OrbitControls-ulXaPOPI.js">
+  <link rel="modulepreload" crossorigin href="./assets/voxel-scene-object-Ly_5-aDS.js">
+</head>
+<body>
+  <header>
+    <a href="./index.html">← Studio (Stable)</a>
+    <h1>Sharper Splats · MR-Lab</h1>
+  </header>
+  <main>
+    <div class="actions">
+      <button id="start-ar" type="button" disabled>In MR starten (Passthrough)</button>
+      <button id="start-vr" type="button" disabled>In VR starten (ohne Passthrough)</button>
+    </div>
+    <p id="session-message" role="status">WebXR und Renderer werden geprüft …</p>
+    <div class="lab-layout">
+      <section class="card" aria-labelledby="preview-title">
+        <div class="preview-header">
+          <h2 id="preview-title">Testbühne · Clay und Splats</h2>
+          <p>Zum Drehen ziehen. Zum Zoomen scrollen oder zwei Finger verwenden.</p>
+        </div>
+        <div id="preview"></div>
+      </section>
+      <section class="card caps" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title">WebXR-Status</h2>
+        <dl id="capability-status"></dl>
+        <p id="depth-note" class="depth-note"></p>
+        <div class="diagnostic-actions">
+          <button id="copy-diagnostics" type="button">Diagnose-JSON kopieren</button>
+          <span id="copy-result" role="status"></span>
+        </div>
+        <details id="diagnostic-details">
+          <summary>Diagnose-JSON anzeigen</summary>
+          <pre id="diagnostic-json"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

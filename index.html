@@ -9,10 +9,10 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main--ROuK0lR.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Ck-pGSEk.js">
-    <link rel="modulepreload" crossorigin href="./assets/radix-adapter-BkO9XWDW.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-By2YhaYR.js">
+    <script type="module" crossorigin src="./assets/main-Bvu4lv7-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BzB5AUVG.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-view--prfw1BG.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DDluCAQ7.js">
     <link rel="stylesheet" crossorigin href="./assets/main-DYJVWfQC.css">
   </head>
   <body>
@@ -40,12 +40,16 @@
       </div>
     </section>
     <div id="app" hidden></div>
+    <template id="ai-model-cache-template">
+      <button type="button" data-clear-ai-model-cache>KI-Modell-Cache löschen</button>
+      <p class="file-hint" data-ai-model-cache-status role="status" hidden></p>
+    </template>
     <template id="photo-generator-template">
       <section class="settings-section photo-generator" aria-label="Foto-Generator" data-i18n-attrs>
         <label data-i18n>3D-Generator-Modell <select data-generation-model></select></label>
         <label data-i18n data-depth-quality hidden>On-Device Qualität <select data-depth-preset></select></label>
         <label data-i18n data-depth-edges hidden>Kanten <select data-depth-edge-mode></select></label>
-        <button type="button" class="primary" data-generate-photo data-i18n hidden>Foto → 3D-Splat erzeugen</button>
+        <button type="button" class="primary" data-generate-photo data-i18n hidden>3D generieren</button>
         <p class="file-hint" data-generation-status role="status" hidden></p>
       </section>
     </template>

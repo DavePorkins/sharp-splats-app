@@ -9,10 +9,12 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-Bvu4lv7-.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-BzB5AUVG.js">
-    <link rel="modulepreload" crossorigin href="./assets/user-view--prfw1BG.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DDluCAQ7.js">
+    <script type="module" crossorigin src="./assets/main-BBW-5_zd.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Cp7NtNfO.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-view-1iroRe2s.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CxS5H3Z-.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-DjvEnfYA.js">
     <link rel="stylesheet" crossorigin href="./assets/main-DYJVWfQC.css">
   </head>
   <body>
@@ -29,6 +31,13 @@
           <div id="launcher-xr-graphics" role="group" aria-label="XR-Grafikeinstellungen"></div>
           <button id="launcher-desktop" data-i18n type="button" aria-controls="app">Desktop-Ansicht</button>
           <a id="launcher-mr-lab" class="launcher-link" href="./mr-lab.html" style="color: var(--text); font-weight: 650; min-height: 44px; padding-inline: 8px; display: inline-grid; place-items: center;">MR-Lab</a>
+          <button id="launcher-phone-receive" type="button" hidden>Sharper Snaps</button>
+        </div>
+        <div id="launcher-offline" hidden>
+          <div class="vr-launcher-actions">
+            <button id="launcher-offline-prepare" type="button" aria-describedby="launcher-offline-status" hidden>Offline bereit machen</button>
+          </div>
+          <p id="launcher-offline-status" role="status" style="margin: 6px 0 0; text-align: center; font-size: .85rem;"></p>
         </div>
         <button id="launcher-language-toggle" type="button" data-language-pill aria-label="Sprache: Deutsch. Auf Englisch wechseln.">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -40,6 +49,25 @@
       </div>
     </section>
     <div id="app" hidden></div>
+    <dialog id="phone-receive-dialog" aria-labelledby="phone-receive-title" style="max-width: 440px; width: calc(100% - 32px); border-radius: 20px; border: 1px solid rgba(255,255,255,.16); background: #161d2c; color: #eef3ff; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.55);">
+      <h2 id="phone-receive-title" style="margin: 0 0 8px; font-size: 1.25rem;">Sharper Snaps · Foto vom Handy</h2>
+      <p style="margin: 0 0 12px; color: #b9c5df; font-size: .92rem; line-height: 1.45;">
+        Öffne am Handy <a id="phone-receive-url" href="./send.html" target="_blank" rel="noopener" style="color: #bcd3ff; font-weight: 650; word-break: break-all;">send.html</a> und gib diesen 6-stelligen Code ein:
+      </p>
+      <output id="phone-receive-code" aria-label="6-stelliger Verbindungscode" style="display: block; text-align: center; font-size: 2rem; font-weight: 700; letter-spacing: .18em; font-variant-numeric: tabular-nums; padding: 12px; border-radius: 14px; background: rgba(7,11,20,.7); border: 1px solid rgba(255,255,255,.14); margin-bottom: 12px;">––– –––</output>
+      <p id="phone-receive-status" role="status" style="margin: 0 0 10px; font-size: .92rem; color: #d6e1fa;">Bereit</p>
+      <div id="phone-receive-verify" hidden style="padding: 12px; border-radius: 14px; background: rgba(195,211,255,.1); border: 1px solid rgba(195,211,255,.28); margin-bottom: 12px;">
+        <p style="margin: 0 0 8px; font-size: .88rem; color: #d6e1fa;">Sicherheitsnummer mit dem Handy abgleichen:</p>
+        <output id="phone-receive-verify-code" aria-label="Sicherheitsnummer" style="display: block; text-align: center; font-size: 1.55rem; font-weight: 700; letter-spacing: .16em; font-variant-numeric: tabular-nums; margin-bottom: 10px;"></output>
+        <button id="phone-receive-confirm" type="button" class="primary" style="width: 100%; min-height: 44px;">Nummer stimmt überein</button>
+      </div>
+      <progress id="phone-receive-progress" max="1" value="0" hidden style="width: 100%; height: 8px; margin-bottom: 8px;"></progress>
+      <p id="phone-receive-count" role="status" hidden style="margin: 0 0 12px; color: #a8e8c2; font-weight: 650; font-size: .92rem;"></p>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button id="phone-receive-new" type="button" style="min-height: 44px;">Neuer Code</button>
+        <button id="phone-receive-close" type="button" class="primary" style="min-height: 44px;">Schließen</button>
+      </div>
+    </dialog>
     <template id="ai-model-cache-template">
       <button type="button" data-clear-ai-model-cache>KI-Modell-Cache löschen</button>
       <p class="file-hint" data-ai-model-cache-status role="status" hidden></p>

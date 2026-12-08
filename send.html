@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111622">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Sharper Snaps · Foto an Quest senden</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f0f3ff;
+      background: #111622;
+      --muted: #c4cce1;
+      --line: #ffffff29;
+      --accent: #c3d3ff;
+      --success: #a8e8c2;
+      --error: #ffc2b8;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(30px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background: radial-gradient(ellipse at 50% 0, #26354e, #111622 70%);
+    }
+
+    main { max-width: 520px; margin: auto; }
+    header { margin: 10px 4px 24px; }
+    h1 { font-size: clamp(1.9rem, 7vw, 2.45rem); line-height: 1.08; letter-spacing: -.035em; margin: 0 0 12px; }
+    p { margin: 0; line-height: 1.48; }
+    header p, footer, .photo-detail { color: var(--muted); }
+    section {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #232d42ad;
+      box-shadow: 0 16px 40px #090e1b30;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    form, #verification { display: grid; gap: 10px; }
+    label { font-weight: 650; }
+    button, .picker, #code {
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: inherit;
+      font: inherit;
+    }
+
+    button, .picker { cursor: pointer; font-weight: 650; padding: 10px 14px; }
+    button { background: #ffffff0f; }
+    .primary { background: var(--accent); color: #131f38; border-color: transparent; }
+    button:disabled { opacity: .58; cursor: default; }
+    :focus-visible, .picker:focus-within { outline: 2px solid #e4ecff; outline-offset: 3px; }
+    #code, #verification-code {
+      width: 100%;
+      background: #0c1424a8;
+      font-size: 1.7rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      letter-spacing: .16em;
+      min-height: 56px;
+      padding: 8px;
+    }
+
+    #verification-code { display: block; border-radius: 12px; }
+    #verification, #connection-actions { margin-top: 12px; }
+    #connection-actions { display: grid; }
+    #connection-state { margin: 12px 0 0; }
+    #connection-state[data-kind="error"], .photo-detail[data-kind="error"] { color: var(--error); }
+    #connection-state[data-kind="connected"], .photo-detail[data-kind="sent"] { color: var(--success); }
+    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: 9px; }
+    .picker { position: relative; display: grid; place-items: center; text-align: center; background: #ffffff0f; }
+    .picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    #photos { padding: 0; margin: 14px 0 0; list-style: none; display: grid; gap: 12px; }
+    .photo { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: center; }
+    .photo img, .photo-placeholder { width: 58px; height: 58px; object-fit: cover; background: #101725; border-radius: 10px; }
+    .photo-placeholder { display: grid; place-items: center; color: var(--muted); font-size: 1.3rem; }
+    .photo-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 650; }
+    .photo-detail, footer { font-size: .88rem; }
+    progress { width: 100%; height: 8px; accent-color: var(--accent); }
+    .photo button { font-size: .88rem; }
+    footer { padding: 2px 4px 0; }
+  </style>
+  <script type="module" crossorigin src="./assets/send-M8UghCAW.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-DjvEnfYA.js">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sharper Snaps</h1>
+      <p>Öffne in Sharper Splats „Vom Handy empfangen“ und gib den 6-stelligen Code ein.</p>
+    </header>
+
+    <section aria-label="Mit Quest verbinden">
+      <form id="pairing" novalidate>
+        <label for="code">Code von Quest</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"
+          placeholder="000 000" required>
+        <button id="connect" class="primary" type="submit">Verbinden</button>
+      </form>
+
+      <p id="connection-state" role="status">Bereit</p>
+
+      <div id="verification" hidden>
+        <p>Vergleiche die Sicherheitsnummer mit der Anzeige in Quest. Bestätige auf beiden Geräten, wenn sie übereinstimmt.</p>
+        <output id="verification-code" aria-label="Sicherheitsnummer"></output>
+        <button id="confirm" class="primary" type="button">Nummer stimmt überein</button>
+      </div>
+      <div id="connection-actions" hidden>
+        <button id="disconnect" type="button">Verbindung trennen</button>
+      </div>
+    </section>
+
+    <section aria-label="Fotos auswählen und senden">
+      <div class="pickers">
+        <label class="picker">
+          Kamera öffnen
+          <input type="file" id="camera" accept="image/*" capture="environment">
+        </label>
+        <label class="picker">
+          Fotos aus Galerie wählen
+          <input type="file" id="gallery" accept="image/*" multiple>
+        </label>
+      </div>
+      <ul id="photos" aria-label="Ausgewählte Fotos" hidden></ul>
+    </section>
+
+    <footer><p>Ende-zu-Ende-verschlüsselt (WebRTC) · Fotos werden nicht auf einem Server gespeichert.</p></footer>
+    <noscript><p>Aktiviere JavaScript in deinem Browser, um Fotos zu senden.</p></noscript>
+  </main>
+</body>
+</html>

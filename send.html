@@ -30,15 +30,22 @@
     html, body { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
     body { margin: 0; }
     main {
+      --side-padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       width: min(100%, 660px);
       height: 100dvh;
       margin-inline: auto;
-      padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
-        max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      padding: max(8px, env(safe-area-inset-top)) max(var(--side-padding), env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom)) max(var(--side-padding), env(safe-area-inset-left));
       overflow: hidden;
+    }
+    main:has(#spectator-stage:not([hidden])) {
+      --side-padding: 3px;
+      width: 100%;
+      gap: 5px;
+      padding-bottom: max(3px, env(safe-area-inset-bottom));
     }
     p, h1 { margin: 0; }
     h1 {
@@ -86,14 +93,24 @@
     #phone-language span { padding: 4px; border-radius: 999px; }
     html[lang="de"] #phone-language [data-language-option="de"],
     html[lang="en"] #phone-language [data-language-option="en"] { background: #eee0f3; }
-    #connection-toggle { gap: 4px; padding-inline: clamp(5px, 1.6vw, 10px); white-space: nowrap; font-size: .72rem; }
-    #connection-toggle svg { width: 16px; height: 16px; }
-    .connection-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    #connection-toggle[data-kind="connected"] { color: var(--success); background: var(--success-fill); }
-    #connection-toggle[data-kind="error"], [data-kind="error"] { color: var(--error); }
-    #connection-toggle[data-kind="error"] { background: var(--error-fill); }
-    #connection-toggle:is([data-kind="connecting"], [data-kind="verifying"]) { color: var(--accent); }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #connection-pill {
+      display: inline-flex;
+      flex: 0 0 8.5em;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--glass);
+      white-space: nowrap;
+      font-size: .72rem;
+      font-weight: 650;
+    }
+    .connection-dot { flex: 0 0 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    #connection-pill[data-kind="connected"] { color: var(--success); background: var(--success-fill); }
+    #connection-pill[data-kind="error"] { color: var(--error); background: var(--error-fill); }
+    #connection-pill:is([data-kind="connecting"], [data-kind="verifying"]) { color: var(--accent); }
 
     .glass {
       border: 1px solid #fff9;
@@ -101,7 +118,7 @@
       background: var(--glass);
       box-shadow: var(--shadow);
     }
-    #connection-drawer { display: grid; flex: none; gap: 8px; padding: clamp(8px, 3vw, 14px); }
+    #connection-bar { display: grid; flex: none; gap: 6px; }
     #pairing { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
     #code, #verification-code {
       width: 100%;
@@ -114,19 +131,19 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
-    #verification, .connection-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    #verification { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
     #verification p { flex: 1 1 100%; color: var(--muted); font-size: .82rem; }
     #verification-code { width: auto; min-width: 7ch; background: #fffafcaa; }
-    .connection-controls { align-items: flex-start; flex-direction: column; }
+    .connection-controls { display: flex; align-items: center; gap: 8px; }
     .connection-controls button, #confirm { font-size: .8rem; }
-    #forget-pairing { white-space: nowrap; }
+    #reconnect { flex: 1; }
+    #forget-pairing { flex: 0 0 auto; white-space: nowrap; }
     .remember { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: .82rem; }
     .remember input { accent-color: var(--accent); width: 17px; height: 17px; }
     #connection-message { color: var(--muted); font-size: .82rem; }
     #connection-message[data-kind="error"] { color: var(--error); }
 
     #capture-workflows, .mode { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 10px; }
-    #capture-workflows:has(#photos[hidden]) { justify-content: center; }
     .action-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: none; }
     .action-deck button {
       display: grid;
@@ -163,8 +180,20 @@
       color: var(--muted);
       font-size: .86rem;
     }
-    #spectator-status[data-kind="error"] { color: var(--error); }
+    #spectator-stage .stage { border-radius: 14px; background: #17101e; }
+    #spectator-stage .stage-message { color: #eee3f6; }
+    #spectator-stage #spectator-status[data-kind="error"] { color: #ffbeca; }
+    #spectator-stage[data-zoom="true"] :is(#spectator-video, #spectator-frame) { object-fit: cover; }
+    #spectator-zoom {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 8px;
+      font-size: .8rem;
+    }
     #spectator-badge {
+      top: auto;
+      bottom: 8px;
       left: 8px;
       max-width: calc(100% - 65px);
       padding: 8px 11px;
@@ -195,7 +224,6 @@
 
     @media (max-width: 390px) {
       .top-bar { gap: 4px; }
-      #connection-toggle svg { display: none; }
     }
 
     @media (max-height: 430px) {
@@ -204,10 +232,10 @@
       #live-camera-snap::before { width: 26px; height: 26px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/send-CeU8aMaD.js"></script>
+  <script type="module" crossorigin src="./assets/send-CmQ8Ty4n.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CJ52SfQn.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-BQrG7OKo.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-Tpvunbm0.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-TscQ7z9B.js">
 </head>
 <body>
   <main>
@@ -222,32 +250,29 @@
       <button id="phone-reload" class="icon-button" type="button" aria-label="Neu laden" title="Neu laden" data-i18n-attrs>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>
       </button>
-      <button id="connection-toggle" type="button" aria-controls="connection-drawer" aria-expanded="true" title="Verbindung" data-i18n-attrs>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 2-2a4 4 0 0 1 6 6l-3 3m-1 1-2 2a4 4 0 0 1-6-6l3-3m0 6 6-6"/></svg>
-        <span class="sr-only" data-i18n>Verbindung</span>
+      <div id="connection-pill">
         <span class="connection-dot" aria-hidden="true"></span>
         <span id="connection-state" role="status">Getrennt</span>
-      </button>
+      </div>
     </header>
 
-    <section id="connection-drawer" class="glass" aria-label="Mit Quest verbinden" data-i18n-attrs>
+    <section id="connection-bar" aria-label="Verbindung" data-i18n-attrs>
       <form id="pairing" novalidate>
         <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"
           placeholder="000 000" aria-label="Code von Quest" data-i18n-attrs required>
         <button id="connect" class="primary" type="submit" data-i18n="Verbinden (Sharper Snaps)">Verbinden</button>
       </form>
-      <p id="connection-message" role="status" hidden></p>
       <div id="verification" hidden>
         <p data-i18n>Vergleiche die Sicherheitsnummer mit der Anzeige in Quest. Bestätige auf beiden Geräten, wenn sie übereinstimmt.</p>
         <output id="verification-code" aria-label="Sicherheitsnummer" data-i18n-attrs></output>
         <button id="confirm" class="primary" type="button" data-i18n>Nummer stimmt überein</button>
       </div>
+      <label id="remember-choice" class="remember">
+        <input id="remember-device" type="checkbox" checked><span data-i18n>Gerät dauerhaft merken</span>
+      </label>
       <div id="connection-controls" class="connection-controls" hidden>
-        <label id="remember-choice" class="remember">
-          <input id="remember-device" type="checkbox" checked><span data-i18n>Gerät dauerhaft merken</span>
-        </label>
-        <button id="reconnect" class="primary" type="button" hidden>Mit Quest verbinden</button>
-        <button id="forget-pairing" type="button" hidden data-i18n>Neu koppeln</button>
+        <button id="reconnect" class="primary" type="button">Mit Quest verbinden</button>
+        <button id="forget-pairing" type="button" data-i18n>Pairing zurücksetzen</button>
       </div>
     </section>
 
@@ -276,6 +301,7 @@
           <span>Quest Live</span>
         </button>
       </div>
+      <p id="connection-message" role="status" hidden></p>
       <ul id="photos" class="glass" aria-label="Ausgewählte Fotos" data-i18n-attrs hidden></ul>
     </section>
 
@@ -319,6 +345,7 @@
         <img id="spectator-frame" alt="Quest Live-Ansicht" data-i18n-attrs hidden>
         <p id="spectator-status" class="stage-message" role="status"></p>
         <p id="spectator-badge">Quest Live</p>
+        <button id="spectator-zoom" type="button">Zoom</button>
         <button id="spectator-close" class="icon-button close-mode" type="button" aria-label="Quest Live beenden" title="Quest Live beenden" data-i18n-attrs>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>

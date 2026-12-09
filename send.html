@@ -3,231 +3,306 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0f14">
+  <meta name="theme-color" content="#ffd6e8">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Sharper Snaps · Foto an Quest senden</title>
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       font-family: 'Segoe UI', system-ui, sans-serif;
-      color: #edf2f7;
-      background: #0c0f14;
-      --muted: #b7bfcc;
-      --line: #ffffff25;
-      --accent: #e6edf8;
-      --ink: #11151d;
-      --pill: #222733;
-      --success: #c1e6d3;
-      --error: #ffc2b8;
+      color: #38204c;
+      background: linear-gradient(135deg, #ffd6e8, #ffe5c8 35%, #dfd4ff 70%, #c8f1ff);
+      --muted: #634871;
+      --line: #643b7629;
+      --accent: #703e99;
+      --glass: #fffdf6cc;
+      --primary: linear-gradient(116deg, #ffbcbb, #eab5f1 55%, #c6b0fa);
+      --success: #1f7a5a;
+      --success-fill: #dcf7ec;
+      --error: #b43b4e;
+      --error-fill: #ffe4e8;
+      --shadow: inset 0 1px #fff, 0 5px 16px #7d4d901a;
     }
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-        max(30px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-      background: radial-gradient(ellipse at 50% 0, #24262d, #0c0f14 70%);
+    html, body { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+    body { margin: 0; }
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(100%, 660px);
+      height: 100dvh;
+      margin-inline: auto;
+      padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      overflow: hidden;
     }
-
-    main { max-width: 580px; margin: auto; }
-    header { margin: 0 0 18px; }
-    .page-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
-    h1 { font-size: clamp(2rem, 8.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 8px;
-      font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
-    p { margin: 0; line-height: 1.48; }
-    header p, footer, .photo-detail { color: var(--muted); }
-    section {
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: linear-gradient(148deg, #1d2027ec, #12151cee);
-      box-shadow: inset 0 1px #ffffff0f, 0 16px 40px #0004;
-      padding: clamp(12px, 4vw, 20px);
-      margin-bottom: 10px;
+    p, h1 { margin: 0; }
+    h1 {
+      flex: 1;
+      font: 700 clamp(1.05rem, 5vw, 1.3rem)/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      letter-spacing: -.05em;
+      white-space: nowrap;
     }
-
-    form, #verification, .connection-controls, .live-camera { display: grid; gap: 10px; }
-    label { font-weight: 650; }
-    button, .picker, .pill, #code {
-      min-height: 48px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .top-bar { display: flex; align-items: center; flex: 0 0 48px; gap: clamp(4px, 1.7vw, 10px); }
+    button, .back, #code, select {
       color: inherit;
       font: inherit;
+      border: 1px solid var(--line);
+      background: var(--glass);
+      box-shadow: var(--shadow);
     }
-
-    button, .picker, .pill { cursor: pointer; font-weight: 650; padding: 10px 16px; background: var(--pill); }
-    .pill { display: inline-flex; align-items: center; text-decoration: none; }
-    .page-nav .pill, #connection-settings summary { min-height: 44px; font-size: .88rem; }
-    .primary { background: var(--accent); color: var(--ink); border-color: transparent; }
-    :is(button:disabled, .picker[aria-disabled="true"]) { opacity: .44; cursor: default; }
-    :focus-visible, .picker:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-    @media (hover: hover) {
-      :is(button:not(:disabled), .picker:not([aria-disabled="true"]), .pill):hover { filter: brightness(1.13); }
+    button, .back, select { touch-action: manipulation; }
+    button, .back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding-inline: 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 650;
     }
+    button:disabled { opacity: .48; cursor: default; }
+    .back, .icon-button { width: 44px; padding: 0; flex: 0 0 auto; }
+    .top-bar .back { width: clamp(34px, 10vw, 44px); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .primary { background: var(--primary); }
+    svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor;
+      stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #phone-language {
+      gap: 2px;
+      min-width: max-content;
+      padding-inline: 4px;
+      font-size: .69rem;
+    }
+    #phone-language span { padding: 4px; border-radius: 999px; }
+    html[lang="de"] #phone-language [data-language-option="de"],
+    html[lang="en"] #phone-language [data-language-option="en"] { background: #eee0f3; }
+    #connection-toggle { gap: 4px; padding-inline: clamp(5px, 1.6vw, 10px); white-space: nowrap; font-size: .72rem; }
+    #connection-toggle svg { width: 16px; height: 16px; }
+    .connection-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    #connection-toggle[data-kind="connected"] { color: var(--success); background: var(--success-fill); }
+    #connection-toggle[data-kind="error"], [data-kind="error"] { color: var(--error); }
+    #connection-toggle[data-kind="error"] { background: var(--error-fill); }
+    #connection-toggle:is([data-kind="connecting"], [data-kind="verifying"]) { color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+    .glass {
+      border: 1px solid #fff9;
+      border-radius: 20px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+    }
+    #connection-drawer { display: grid; flex: none; gap: 8px; padding: clamp(8px, 3vw, 14px); }
+    #pairing { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
     #code, #verification-code {
       width: 100%;
-      background: #0c0f14b8;
-      font-size: 1.7rem;
-      font-weight: 650;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-      letter-spacing: .16em;
-      min-height: 56px;
-      padding: 8px;
-    }
-
-    #verification-code { display: block; border-radius: 14px; }
-    #verification, .connection-controls { margin-top: 12px; }
-    #connection[data-connected="true"] { display: flex; flex-wrap: wrap; align-items: start; gap: 10px; }
-    #connection[data-connected="true"] #connection-state { flex: 1; align-self: center; margin: 0; }
-    #connection[data-connected="true"] #connection-settings[open] { flex-basis: 100%; }
-    #connection-settings summary { list-style: none; gap: 8px; }
-    #connection-settings summary::-webkit-details-marker { display: none; }
-    #connection-settings summary::after { content: ''; width: 6px; height: 6px; border: solid currentColor;
-      border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
-    #connection-settings[open] summary::after { transform: translateY(2px) rotate(225deg); }
-    .remember { display: flex; align-items: center; gap: 8px; }
-    .remember input { width: 18px; height: 18px; accent-color: var(--accent); }
-    #connection-state { margin: 12px 0 0; font-size: .94rem; font-weight: 600; }
-    #connection-state[data-kind="error"], .photo-detail[data-kind="error"] { color: var(--error); }
-    #connection-state[data-kind="connected"], .photo-detail[data-kind="sent"] { color: var(--success); }
-    #capture-workflows, #live-camera-controls { display: grid; gap: 10px; }
-    .picker { position: relative; display: grid; place-items: center; text-align: center; }
-    .picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
-    .picker[aria-disabled="true"] { pointer-events: none; }
-    .live-camera video {
-      width: 100%;
-      height: clamp(250px, 58svh, 510px);
-      object-fit: contain;
-      background: #090b10;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-    }
-    #live-camera-snap { min-height: 60px; font-size: 1.12rem; }
-    #live-camera-quality { color: var(--muted); text-align: center; font-size: .88rem; font-variant-numeric: tabular-nums; }
-    .facing { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .live-settings summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--muted); }
-    .quality-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .quality-controls label { display: grid; gap: 4px; font-size: .88rem; }
-    .live-camera select {
-      width: 100%;
       min-height: 44px;
-      padding: 4px 8px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: inherit;
-      background: var(--pill);
-      font: inherit;
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: center;
+      letter-spacing: .13em;
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
-    .live-camera .facing select { width: auto; }
-    #photos { padding: 0; margin: 4px 0 0; list-style: none; display: grid; gap: 12px; }
-    .photo { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: center; }
-    .photo img, .photo-placeholder { width: 58px; height: 58px; object-fit: cover; background: #12151c; border-radius: 10px; }
+    #verification, .connection-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    #verification p { flex: 1 1 100%; color: var(--muted); font-size: .82rem; }
+    #verification-code { width: auto; min-width: 7ch; background: #fffafcaa; }
+    .connection-controls button, #confirm { font-size: .8rem; }
+    .remember { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: .82rem; }
+    .remember input { accent-color: var(--accent); width: 17px; height: 17px; }
+    #connection-message { color: var(--muted); font-size: .82rem; }
+    #connection-message[data-kind="error"] { color: var(--error); }
+
+    #capture-workflows, .mode { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 10px; }
+    #capture-workflows:has(#photos[hidden]) { justify-content: center; }
+    .action-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: none; }
+    .action-deck button {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 7px;
+      min-height: clamp(64px, 16dvh, 118px);
+      padding: 6px 2px;
+      border-radius: 18px;
+      font-size: .82rem;
+    }
+    .action-deck svg { width: 29px; height: 29px; color: var(--accent); }
+    .mode { gap: 7px; }
+    .stage {
+      position: relative;
+      display: grid;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid #fff9;
+      border-radius: 20px;
+      background: #eee3f6;
+      box-shadow: var(--shadow);
+    }
+    .stage :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    #live-camera-preview[data-facing="user"] { transform: scaleX(-1); }
+    .stage .icon-button, #spectator-badge { position: absolute; z-index: 1; top: 8px; }
+    .close-mode { right: 8px; }
+    #live-facing-toggle { left: 8px; }
+    .stage-message {
+      place-self: center;
+      padding: 0 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    #spectator-status[data-kind="error"] { color: var(--error); }
+    #spectator-badge {
+      left: 8px;
+      max-width: calc(100% - 65px);
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--glass);
+      font-size: .78rem;
+      font-weight: 650;
+    }
+    #spectator-badge[data-live="true"] { color: var(--success); background: var(--success-fill); }
+    .quality-controls { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .quality-controls select { min-width: 0; min-height: 44px; padding-inline: 8px 3px; border-radius: 999px; font-size: .78rem; }
+    #live-camera-quality { color: var(--muted); text-align: center; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    #live-camera-snap { position: relative; align-self: center; width: 58px; height: 58px; padding: 0; }
+    #live-camera-snap::before { content: ''; width: 36px; height: 36px; border: 2px solid currentColor; border-radius: 50%; }
+    #live-camera-status { text-align: center; }
+    #photos { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none;
+      padding: 6px; margin: 0; }
+    .photo { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px; }
+    .photo + .photo { border-top: 1px solid var(--line); }
+    .photo img, .photo-placeholder { width: 46px; height: 46px; object-fit: cover; background: #eee3f6; border-radius: 9px; }
     .photo-placeholder { display: grid; place-items: center; color: var(--muted); font-size: 1.3rem; }
-    .photo-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 650; }
-    .photo-detail, footer { font-size: .88rem; }
-    progress { width: 100%; height: 8px; accent-color: var(--accent); }
-    .photo button { font-size: .88rem; }
-    footer { padding: 2px 4px 0; }
+    .photo-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .86rem; font-weight: 650; }
+    .photo-detail { color: var(--muted); font-size: .8rem; }
+    .photo-detail[data-kind="sent"] { color: var(--success); }
+    .photo-detail[data-kind="error"] { color: var(--error); }
+    progress { width: 100%; height: 6px; accent-color: var(--accent); }
+    .photo button { font-size: .8rem; }
+
+    @media (max-height: 430px) {
+      main, .mode { gap: 4px; }
+      #live-camera-snap { width: 44px; height: 44px; }
+      #live-camera-snap::before { width: 26px; height: 26px; }
+    }
   </style>
-  <script type="module" crossorigin src="./assets/send-vRnJT1BZ.js"></script>
+  <script type="module" crossorigin src="./assets/send-q7t-TlrW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-C-uizdEW.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-D8wpfqoi.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-DjaV8Zwk.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-CAWbMUf1.js">
 </head>
 <body>
   <main>
-    <header>
-      <nav class="page-nav">
-        <a class="pill" href="./index.html" data-i18n>← Zurück zu Sharper Splats</a>
-        <button id="phone-language" class="pill" type="button">DE / EN</button>
-      </nav>
+    <header class="top-bar">
+      <a class="back" href="./index.html" aria-label="Zurück zu Sharper Splats" title="Zurück zu Sharper Splats" data-i18n-attrs>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+      </a>
       <h1>Sharper Snaps</h1>
-      <p id="pairing-help" data-i18n>Öffne in Sharper Splats „Handy koppeln“. Gib beim ersten Mal den sechsstelligen Code von Quest ein.</p>
+      <button id="phone-language" type="button" aria-label="Sprache: Deutsch. Auf Englisch wechseln.">
+        <span data-language-option="de" aria-hidden="true">DE</span><span aria-hidden="true">/</span><span data-language-option="en" aria-hidden="true">EN</span>
+      </button>
+      <button id="connection-toggle" type="button" aria-controls="connection-drawer" aria-expanded="true" title="Verbindung" data-i18n-attrs>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 2-2a4 4 0 0 1 6 6l-3 3m-1 1-2 2a4 4 0 0 1-6-6l3-3m0 6 6-6"/></svg>
+        <span class="sr-only" data-i18n>Verbindung</span>
+        <span class="connection-dot" aria-hidden="true"></span>
+        <span id="connection-state" role="status">Getrennt</span>
+      </button>
     </header>
 
-    <section id="connection" aria-label="Mit Quest verbinden" data-i18n-attrs>
+    <section id="connection-drawer" class="glass" aria-label="Mit Quest verbinden" data-i18n-attrs>
       <form id="pairing" novalidate>
-        <label for="code" data-i18n>Code von Quest</label>
         <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"
-          placeholder="000 000" required>
-        <button id="connect" class="primary" type="submit" data-i18n>Verbinden</button>
-        <button id="reconnect" type="button" hidden data-i18n>Mit gemerktem Gerät verbinden</button>
+          placeholder="000 000" aria-label="Code von Quest" data-i18n-attrs required>
+        <button id="connect" class="primary" type="submit" data-i18n="Verbinden (Sharper Snaps)">Verbinden</button>
       </form>
-      <p id="connection-state" role="status">Bereit</p>
-
+      <p id="connection-message" role="status" hidden></p>
       <div id="verification" hidden>
         <p data-i18n>Vergleiche die Sicherheitsnummer mit der Anzeige in Quest. Bestätige auf beiden Geräten, wenn sie übereinstimmt.</p>
         <output id="verification-code" aria-label="Sicherheitsnummer" data-i18n-attrs></output>
         <button id="confirm" class="primary" type="button" data-i18n>Nummer stimmt überein</button>
       </div>
-      <details id="connection-settings" open>
-        <summary class="pill" hidden data-i18n>⚙ Verbindung</summary>
-        <div class="connection-controls">
-          <label class="remember" data-i18n><input id="remember-device" type="checkbox" checked> Gerät dauerhaft merken</label>
-          <button id="disconnect" type="button" hidden data-i18n>Verbindung trennen</button>
-          <button id="forget-pairing" type="button" hidden data-i18n>Gerät vergessen / Neu koppeln</button>
-        </div>
-      </details>
-    </section>
-
-    <section id="capture-workflows" aria-label="Fotos an Quest senden" data-i18n-attrs>
-      <label class="picker primary" aria-disabled="true" data-i18n>
-        Fotos aus der Galerie wählen
-        <input type="file" id="gallery" accept="image/*" multiple disabled>
-      </label>
-      <ul id="photos" aria-label="Ausgewählte Fotos" data-i18n-attrs hidden></ul>
-      <div class="live-camera">
-        <button id="live-camera-toggle" class="primary" type="button" aria-expanded="false" aria-controls="live-camera-preview" disabled>Live-Kamera starten</button>
-        <video id="live-camera-preview" aria-label="Live-Kamerabild" data-i18n-attrs playsinline muted autoplay hidden></video>
-        <p id="live-camera-quality" hidden></p>
-        <button id="live-camera-snap" class="primary" type="button" hidden data-i18n>Foto machen &amp; senden</button>
-        <p id="live-camera-status" class="photo-detail" role="status">Verbinde zuerst dein Handy mit Quest.</p>
-        <div id="live-camera-controls" hidden>
-          <label class="facing" data-i18n>Kamera
-            <select id="live-facing">
-              <option value="environment" selected data-i18n>Rückkamera</option>
-              <option value="user" data-i18n>Frontkamera</option>
-            </select>
-          </label>
-          <details id="live-camera-settings" class="live-settings">
-            <summary data-i18n>Live-Qualität</summary>
-            <div class="quality-controls">
-              <label data-i18n>Auflösung
-                <select id="live-resolution">
-                  <option value="480p">480p (854 × 480)</option>
-                  <option value="720p" selected>720p (1280 × 720)</option>
-                  <option value="1080p">1080p (1920 × 1080)</option>
-                </select>
-              </label>
-              <label data-i18n>Framerate
-                <select id="live-fps">
-                  <option value="15">15 FPS</option>
-                  <option value="24">24 FPS</option>
-                  <option value="30" selected>30 FPS</option>
-                </select>
-              </label>
-              <label data-i18n>Bitrate
-                <select id="live-bitrate">
-                  <option value="500000" data-i18n>0,5 Mbit/s</option>
-                  <option value="1500000" selected data-i18n>1,5 Mbit/s</option>
-                  <option value="3000000" data-i18n>3,0 Mbit/s</option>
-                  <option value="5000000" data-i18n>5,0 Mbit/s</option>
-                </select>
-              </label>
-            </div>
-          </details>
-        </div>
+      <div id="connection-controls" class="connection-controls" hidden>
+        <label id="remember-choice" class="remember">
+          <input id="remember-device" type="checkbox" checked><span data-i18n>Gerät dauerhaft merken</span>
+        </label>
+        <button id="disconnect" type="button" hidden data-i18n>Verbindung trennen</button>
+        <button id="forget-pairing" type="button" hidden data-i18n>Gerät vergessen / Neu koppeln</button>
+        <button id="reconnect" type="button" hidden data-i18n>Mit gemerktem Gerät verbinden</button>
       </div>
     </section>
 
-    <footer><p id="transfer-privacy">Ende-zu-Ende verschlüsselt · Direkt per WebRTC oder über ein verschlüsseltes Relay.</p></footer>
+    <section id="capture-workflows" aria-label="Fotos an Quest senden" data-i18n-attrs>
+      <div class="action-deck">
+        <button id="gallery-toggle" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="15" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11M3 16l4-4 3 3 3-3 5 5"/><circle cx="13.5" cy="10" r="1"/></svg>
+          <span data-i18n>Galerie</span>
+        </button>
+        <input type="file" id="gallery" accept="image/*" multiple disabled hidden>
+        <button id="live-camera-toggle" type="button" aria-controls="live-camera-stage" aria-expanded="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span data-i18n>Kamera</span>
+        </button>
+        <button id="spectator-toggle" type="button" aria-controls="spectator-stage" aria-expanded="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-3l-2.6-2a2.3 2.3 0 0 0-2.8 0L8 18H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M7 10.5c2.8-3.3 7.2-3.3 10 0-2.8 3.3-7.2 3.3-10 0Z"/><circle cx="12" cy="10.5" r=".7" fill="currentColor"/></svg>
+          <span>Quest Live</span>
+        </button>
+      </div>
+      <ul id="photos" class="glass" aria-label="Ausgewählte Fotos" data-i18n-attrs hidden></ul>
+    </section>
+
+    <section id="live-camera-stage" class="mode" aria-label="Live-Kamera" data-i18n-attrs hidden>
+      <div class="stage">
+        <video id="live-camera-preview" aria-label="Live-Kamerabild" data-i18n-attrs playsinline muted autoplay></video>
+        <p id="live-camera-wait" class="stage-message" role="status" data-i18n>Kamera wird geöffnet …</p>
+        <button id="live-facing-toggle" class="icon-button" type="button" aria-label="Kamera wechseln" title="Kamera wechseln" data-i18n-attrs>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM15 12a3.3 3.3 0 0 0-5.8-.5m-.2 0v-2m0 2h2m-2 3a3.3 3.3 0 0 0 5.8.5m.2 0H13m2 0v2"/></svg>
+        </button>
+        <input id="live-facing" type="hidden" value="environment">
+        <button id="live-camera-close" class="icon-button close-mode" type="button" aria-label="Live-Kamera stoppen" title="Live-Kamera stoppen" data-i18n-attrs>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="live-camera-controls" class="quality-controls">
+        <select id="live-resolution" aria-label="Auflösung" data-i18n-attrs>
+          <option value="480p">480p</option>
+          <option value="720p" selected>720p</option>
+          <option value="1080p">1080p</option>
+        </select>
+        <select id="live-fps" aria-label="Framerate" data-i18n-attrs>
+          <option value="15">15 FPS</option>
+          <option value="24">24 FPS</option>
+          <option value="30" selected>30 FPS</option>
+        </select>
+        <select id="live-bitrate" aria-label="Bitrate" data-i18n-attrs>
+          <option value="500000" data-i18n>0,5 Mbit/s</option>
+          <option value="1500000" selected data-i18n>1,5 Mbit/s</option>
+          <option value="3000000" data-i18n>3,0 Mbit/s</option>
+          <option value="5000000" data-i18n>5,0 Mbit/s</option>
+        </select>
+      </div>
+      <p id="live-camera-quality" hidden></p>
+      <button id="live-camera-snap" class="primary" type="button" aria-label="Foto machen &amp; senden" title="Foto machen &amp; senden" data-i18n-attrs disabled></button>
+    </section>
+
+    <section id="spectator-stage" class="mode" aria-label="Quest Live" hidden>
+      <div class="stage">
+        <video id="spectator-video" playsinline muted autoplay hidden></video>
+        <img id="spectator-frame" alt="Quest Live-Ansicht" data-i18n-attrs hidden>
+        <p id="spectator-status" class="stage-message" role="status"></p>
+        <p id="spectator-badge">Quest Live</p>
+        <button id="spectator-close" class="icon-button close-mode" type="button" aria-label="Quest Live beenden" title="Quest Live beenden" data-i18n-attrs>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </section>
+    <p id="live-camera-status" class="photo-detail" role="status" hidden></p>
     <noscript><p data-i18n>Aktiviere JavaScript in deinem Browser, um Fotos zu senden.</p></noscript>
   </main>
 </body>

@@ -83,23 +83,22 @@
       color: var(--error);
     }
     #connection-state[data-kind="connected"], .photo-detail[data-kind="sent"] { color: var(--success); }
-    .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: 9px; }
-    .picker { position: relative; display: grid; place-items: center; text-align: center; background: #ffffff0f; }
+    .picker { position: relative; display: grid; place-items: center; text-align: center; }
     .picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-    .live-camera { margin-top: 16px; }
     .live-camera video {
       width: 100%;
-      max-height: 36vh;
-      aspect-ratio: 16 / 9;
+      height: clamp(230px, 53svh, 470px);
       object-fit: contain;
       background: #0c1424;
-      border-radius: 12px;
+      border-radius: 16px;
     }
-    .live-settings { margin: 8px 0 0; }
-    .live-settings summary { padding: 8px 0; cursor: pointer; color: var(--muted); }
+    #live-camera-snap { min-height: 60px; font-size: 1.12rem; }
+    #live-camera-quality { color: var(--muted); text-align: center; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .facing { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .live-settings summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--muted); }
     .quality-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .quality-controls label { display: grid; gap: 4px; font-size: .88rem; }
-    .quality-controls select {
+    .live-camera select {
       width: 100%;
       min-height: 44px;
       padding: 4px;
@@ -109,6 +108,7 @@
       background: #161f31;
       font: inherit;
     }
+    .live-camera .facing select { width: auto; }
     #photos { padding: 0; margin: 14px 0 0; list-style: none; display: grid; gap: 12px; }
     .photo { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: center; }
     .photo img, .photo-placeholder { width: 58px; height: 58px; object-fit: cover; background: #101725; border-radius: 10px; }
@@ -119,9 +119,9 @@
     .photo button { font-size: .88rem; }
     footer { padding: 2px 4px 0; }
   </style>
-  <script type="module" crossorigin src="./assets/send-9SRwS9aX.js"></script>
+  <script type="module" crossorigin src="./assets/send-D5JV8xaC.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-BtFxTu3D.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-DwjKaURh.js">
 </head>
 <body>
   <main>
@@ -153,25 +153,21 @@
       <button id="forget-pairing" class="remember" type="button">Gerät vergessen / Neu koppeln</button>
     </section>
 
-    <section aria-label="Fotos auswählen und senden">
-      <div class="pickers">
-        <label class="picker">
-          Kamera öffnen
-          <input type="file" id="camera" accept="image/*" capture="environment">
+    <section class="live-camera" aria-label="Live-Kamera">
+      <button id="live-camera-toggle" class="primary" type="button" aria-expanded="false" aria-controls="live-camera-preview" disabled>Live-Kamera starten</button>
+      <video id="live-camera-preview" aria-label="Live-Kamerabild" playsinline muted autoplay hidden></video>
+      <p id="live-camera-quality" hidden></p>
+      <button id="live-camera-snap" class="primary" type="button" hidden>Foto machen &amp; senden</button>
+      <p id="live-camera-status" class="photo-detail" role="status">Verbinde zuerst dein Handy mit Quest.</p>
+      <div id="live-camera-controls" hidden>
+        <label class="facing">Kamera
+          <select id="live-facing">
+            <option value="environment" selected>Rückkamera</option>
+            <option value="user">Frontkamera</option>
+          </select>
         </label>
-        <label class="picker">
-          Fotos aus Galerie wählen
-          <input type="file" id="gallery" accept="image/*" multiple>
-        </label>
-      </div>
-      <p class="photo-detail" style="margin-top: 10px;">Tipp: Bei „Kamera öffnen“ Foto aufnehmen &amp; mit ✓ bestätigen — danach sendet es automatisch.</p>
-      <div class="live-camera" aria-label="Live-Kamera">
-        <button id="live-camera-toggle" type="button" disabled>Live-Kamera starten</button>
-        <video id="live-camera-preview" aria-label="Live-Kamerabild" playsinline muted autoplay hidden></video>
-        <button id="live-camera-snap" class="primary" type="button" hidden>Foto aus Live-Kamera senden (HD)</button>
-        <p id="live-camera-status" class="photo-detail" role="status">Verbinde zuerst dein Handy mit Quest.</p>
         <details id="live-camera-settings" class="live-settings">
-          <summary>Live-Qualität und Kamera</summary>
+          <summary>Live-Qualität</summary>
           <div class="quality-controls">
             <label>Auflösung
               <select id="live-resolution">
@@ -195,15 +191,16 @@
                 <option value="5000000">5,0 Mbit/s</option>
               </select>
             </label>
-            <label>Kamera wechseln
-              <select id="live-facing">
-                <option value="environment" selected>Rückkamera</option>
-                <option value="user">Frontkamera</option>
-              </select>
-            </label>
           </div>
         </details>
       </div>
+    </section>
+
+    <section aria-label="Fotos aus der Galerie">
+      <label class="picker primary">
+        Fotos aus der Galerie wählen
+        <input type="file" id="gallery" accept="image/*" multiple>
+      </label>
       <ul id="photos" aria-label="Ausgewählte Fotos" hidden></ul>
     </section>
 

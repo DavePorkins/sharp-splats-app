@@ -9,12 +9,12 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-vWNlBG25.js"></script>
+    <script type="module" crossorigin src="./assets/main-DP4GtODz.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Cp7NtNfO.js">
-    <link rel="modulepreload" crossorigin href="./assets/user-view-1iroRe2s.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CxS5H3Z-.js">
-    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-BemMB9Fu.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DLzJ7Zcs.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-view-BOOVox7w.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-D7D10kdo.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-BtFxTu3D.js">
     <link rel="stylesheet" crossorigin href="./assets/main-DYJVWfQC.css">
   </head>
   <body>
@@ -30,8 +30,8 @@
           <button id="launcher-reload" data-i18n type="button">Neu laden</button>
           <div id="launcher-xr-graphics" role="group" aria-label="XR-Grafikeinstellungen"></div>
           <button id="launcher-desktop" data-i18n type="button" aria-controls="app">Desktop-Ansicht</button>
-          <a id="launcher-mr-lab" class="launcher-link" href="./mr-lab.html" style="color: var(--text); font-weight: 650; min-height: 44px; padding-inline: 8px; display: inline-grid; place-items: center;">MR-Lab</a>
-          <a id="launcher-phone-send" class="launcher-link" href="./send.html" style="color: var(--text); font-weight: 650; min-height: 44px; padding-inline: 8px; display: inline-grid; place-items: center;">An Quest senden</a>
+          <a id="launcher-mr-lab" class="launcher-link" href="./mr-lab.html" style="color: var(--text); font-weight: 650; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); display: inline-grid; place-items: center; text-decoration: none;">MR-Lab</a>
+          <a id="launcher-phone-send" class="launcher-link" href="./send.html" style="color: #131f38; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #c3d3ff; display: inline-grid; place-items: center; text-decoration: none;">An Quest senden</a>
           <button id="launcher-phone-receive" type="button" hidden>Vom Handy empfangen</button>
         </div>
         <div id="launcher-offline" hidden>
@@ -60,11 +60,23 @@
       <div id="phone-receive-verify" hidden style="padding: 12px; border-radius: 14px; background: rgba(195,211,255,.1); border: 1px solid rgba(195,211,255,.28); margin-bottom: 12px;">
         <p style="margin: 0 0 8px; font-size: .88rem; color: #d6e1fa;">Sicherheitsnummer mit dem Handy abgleichen:</p>
         <output id="phone-receive-verify-code" aria-label="Sicherheitsnummer" style="display: block; text-align: center; font-size: 1.55rem; font-weight: 700; letter-spacing: .16em; font-variant-numeric: tabular-nums; margin-bottom: 10px;"></output>
+        <label style="display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .88rem; color: #d6e1fa; cursor: pointer;">
+          <input id="phone-receive-remember" type="checkbox" checked>
+          Gerät 7 Tage merken (danach automatisch koppeln)
+        </label>
         <button id="phone-receive-confirm" type="button" class="primary" style="width: 100%; min-height: 44px;">Nummer stimmt überein</button>
+      </div>
+      <div id="phone-receive-camera-wrap" hidden style="margin-bottom: 12px;">
+        <div style="position: relative; border-radius: 14px; overflow: hidden; background: #090f1a; border: 1px solid rgba(255,255,255,.14); margin-bottom: 8px;">
+          <video id="phone-receive-video" muted playsinline autoplay hidden style="width: 100%; max-height: 240px; object-fit: contain; background: #090f1a; vertical-align: middle;"></video>
+          <img id="phone-receive-preview" alt="Live-Kamera-Vorschau" hidden style="width: 100%; max-height: 240px; object-fit: contain; background: #090f1a; vertical-align: middle;">
+        </div>
+        <button id="phone-receive-snap" type="button" class="primary" style="width: 100%; min-height: 44px;">Foto auslösen</button>
       </div>
       <progress id="phone-receive-progress" max="1" value="0" hidden style="width: 100%; height: 8px; margin-bottom: 8px;"></progress>
       <p id="phone-receive-count" role="status" hidden style="margin: 0 0 12px; color: #a8e8c2; font-weight: 650; font-size: .92rem;"></p>
       <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button id="phone-receive-forget" type="button" hidden style="min-height: 44px;">Gerät vergessen</button>
         <button id="phone-receive-new" type="button" style="min-height: 44px;">Neuer Code</button>
         <button id="phone-receive-close" type="button" class="primary" style="min-height: 44px;">Schließen</button>
       </div>

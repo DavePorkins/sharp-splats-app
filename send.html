@@ -74,13 +74,41 @@
 
     #verification-code { display: block; border-radius: 12px; }
     #verification, #connection-actions { margin-top: 12px; }
-    #connection-actions { display: grid; }
+    #connection-actions, .live-camera { display: grid; gap: 10px; }
+    .remember { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; }
+    .remember input { width: 18px; height: 18px; accent-color: var(--accent); }
+    #forget-pairing { width: 100%; }
     #connection-state { margin: 12px 0 0; }
-    #connection-state[data-kind="error"], .photo-detail[data-kind="error"] { color: var(--error); }
+    #connection-state[data-kind="error"], .photo-detail[data-kind="error"], #live-camera-status[data-kind="error"] {
+      color: var(--error);
+    }
     #connection-state[data-kind="connected"], .photo-detail[data-kind="sent"] { color: var(--success); }
     .pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: 9px; }
     .picker { position: relative; display: grid; place-items: center; text-align: center; background: #ffffff0f; }
     .picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .live-camera { margin-top: 16px; }
+    .live-camera video {
+      width: 100%;
+      max-height: 36vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #0c1424;
+      border-radius: 12px;
+    }
+    .live-settings { margin: 8px 0 0; }
+    .live-settings summary { padding: 8px 0; cursor: pointer; color: var(--muted); }
+    .quality-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .quality-controls label { display: grid; gap: 4px; font-size: .88rem; }
+    .quality-controls select {
+      width: 100%;
+      min-height: 44px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: inherit;
+      background: #161f31;
+      font: inherit;
+    }
     #photos { padding: 0; margin: 14px 0 0; list-style: none; display: grid; gap: 12px; }
     .photo { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: center; }
     .photo img, .photo-placeholder { width: 58px; height: 58px; object-fit: cover; background: #101725; border-radius: 10px; }
@@ -91,15 +119,15 @@
     .photo button { font-size: .88rem; }
     footer { padding: 2px 4px 0; }
   </style>
-  <script type="module" crossorigin src="./assets/send-B_7vVO9S.js"></script>
+  <script type="module" crossorigin src="./assets/send-YgWla7s3.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-BemMB9Fu.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-BtFxTu3D.js">
 </head>
 <body>
   <main>
     <header>
       <h1>Sharper Snaps</h1>
-      <p>Öffne in Sharper Splats „Vom Handy empfangen“ und gib den 6-stelligen Code ein.</p>
+      <p>Öffne in Sharper Splats „Vom Handy empfangen“. Gib beim ersten Mal den sechsstelligen Code von Quest ein.</p>
     </header>
 
     <section aria-label="Mit Quest verbinden">
@@ -108,8 +136,10 @@
         <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"
           placeholder="000 000" required>
         <button id="connect" class="primary" type="submit">Verbinden</button>
+        <button id="reconnect" type="button" hidden>Mit gemerktem Gerät verbinden</button>
       </form>
 
+      <label class="remember"><input id="remember-device" type="checkbox" checked> Gerät merken (7 Tage)</label>
       <p id="connection-state" role="status">Bereit</p>
 
       <div id="verification" hidden>
@@ -120,6 +150,7 @@
       <div id="connection-actions" hidden>
         <button id="disconnect" type="button">Verbindung trennen</button>
       </div>
+      <button id="forget-pairing" class="remember" type="button">Gerät vergessen / Neu koppeln</button>
     </section>
 
     <section aria-label="Fotos auswählen und senden">
@@ -132,6 +163,46 @@
           Fotos aus Galerie wählen
           <input type="file" id="gallery" accept="image/*" multiple>
         </label>
+      </div>
+      <p class="photo-detail" style="margin-top: 10px;">Tipp: Bei „Kamera öffnen“ Foto aufnehmen &amp; mit ✓ bestätigen — danach sendet es automatisch.</p>
+      <div class="live-camera" aria-label="Live-Kamera">
+        <button id="live-camera-toggle" type="button" disabled>Live-Kamera starten</button>
+        <video id="live-camera-preview" aria-label="Live-Kamerabild" playsinline muted autoplay hidden></video>
+        <button id="live-camera-snap" class="primary" type="button" hidden>Foto aus Live-Kamera senden (HD)</button>
+        <p id="live-camera-status" class="photo-detail" role="status">Verbinde zuerst dein Handy mit Quest.</p>
+        <details id="live-camera-settings" class="live-settings">
+          <summary>Live-Qualität und Kamera</summary>
+          <div class="quality-controls">
+            <label>Auflösung
+              <select id="live-resolution">
+                <option value="480p">480p (854 × 480)</option>
+                <option value="720p" selected>720p (1280 × 720)</option>
+                <option value="1080p">1080p (1920 × 1080)</option>
+              </select>
+            </label>
+            <label>Framerate
+              <select id="live-fps">
+                <option value="15">15 FPS</option>
+                <option value="24">24 FPS</option>
+                <option value="30" selected>30 FPS</option>
+              </select>
+            </label>
+            <label>Bitrate
+              <select id="live-bitrate">
+                <option value="500000">0,5 Mbit/s</option>
+                <option value="1500000" selected>1,5 Mbit/s</option>
+                <option value="3000000">3,0 Mbit/s</option>
+                <option value="5000000">5,0 Mbit/s</option>
+              </select>
+            </label>
+            <label>Kamera wechseln
+              <select id="live-facing">
+                <option value="environment" selected>Rückkamera</option>
+                <option value="user">Frontkamera</option>
+              </select>
+            </label>
+          </div>
+        </details>
       </div>
       <ul id="photos" aria-label="Ausgewählte Fotos" hidden></ul>
     </section>

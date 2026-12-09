@@ -41,19 +41,20 @@
         max(10px, env(safe-area-inset-bottom)) max(var(--side-padding), env(safe-area-inset-left));
       overflow: hidden;
     }
-    main:has(#spectator-stage:not([hidden])) {
+    main:has(.mode:not([hidden])) {
       --side-padding: 3px;
       width: 100%;
       gap: 5px;
       padding-bottom: max(3px, env(safe-area-inset-bottom));
     }
+    main:has(#live-camera-stage:not([hidden])) { --side-padding: 0px; }
+    main:has(.mode:not([hidden])) #connection-bar { display: none; }
+    main:has(.mode:not([hidden])) .top-bar { padding-inline: 8px; }
     p, h1 { margin: 0; }
     h1 {
       flex: 1;
       min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font: 700 clamp(1.05rem, 5vw, 1.3rem)/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      font: 700 clamp(.95rem, 5.2vw, 1.3rem)/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
       letter-spacing: -.05em;
       white-space: nowrap;
     }
@@ -93,24 +94,12 @@
     #phone-language span { padding: 4px; border-radius: 999px; }
     html[lang="de"] #phone-language [data-language-option="de"],
     html[lang="en"] #phone-language [data-language-option="en"] { background: #eee0f3; }
-    #connection-pill {
-      display: inline-flex;
-      flex: 0 0 8.5em;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-height: 34px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--glass);
-      white-space: nowrap;
-      font-size: .72rem;
-      font-weight: 650;
-    }
-    .connection-dot { flex: 0 0 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    #connection-pill[data-kind="connected"] { color: var(--success); background: var(--success-fill); }
-    #connection-pill[data-kind="error"] { color: var(--error); background: var(--error-fill); }
-    #connection-pill:is([data-kind="connecting"], [data-kind="verifying"]) { color: var(--accent); }
+    #connection-indicator { display: flex; padding: 3px; color: var(--muted); }
+    #connection-indicator::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    #connection-indicator[data-kind="connected"] { color: var(--success); }
+    #connection-indicator[data-kind="error"] { color: var(--error); }
+    #connection-indicator:is([data-kind="connecting"], [data-kind="verifying"]) { color: var(--accent); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     .glass {
       border: 1px solid #fff9;
@@ -183,14 +172,32 @@
     #spectator-stage .stage { border-radius: 14px; background: #17101e; }
     #spectator-stage .stage-message { color: #eee3f6; }
     #spectator-stage #spectator-status[data-kind="error"] { color: #ffbeca; }
-    #spectator-stage[data-zoom="true"] :is(#spectator-video, #spectator-frame) { object-fit: cover; }
-    #spectator-zoom {
+    .spectator-viewport { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+    .spectator-viewport :is(video, img) {
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%) rotate(var(--spectator-rotation, 0deg));
+    }
+    #spectator-stage:is([data-rotation="1"], [data-rotation="3"]) .spectator-viewport :is(video, img) {
+      width: 100cqh;
+      height: 100cqw;
+    }
+    #spectator-stage[data-rotation="1"] { --spectator-rotation: 90deg; }
+    #spectator-stage[data-rotation="2"] { --spectator-rotation: 180deg; }
+    #spectator-stage[data-rotation="3"] { --spectator-rotation: 270deg; }
+    #spectator-stage[data-zoom="true"] :is(#spectator-video, #spectator-frame) { object-fit: cover; object-position: 72% 50%; }
+    .spectator-controls {
       position: absolute;
       z-index: 1;
       top: 8px;
       left: 8px;
+      right: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
       font-size: .8rem;
     }
+    .spectator-controls select { min-height: 44px; padding-inline: 8px; border-radius: 999px; }
+    .stage .spectator-controls .icon-button { position: static; }
     #spectator-badge {
       top: auto;
       bottom: 8px;
@@ -203,10 +210,29 @@
       font-weight: 650;
     }
     #spectator-badge[data-live="true"] { color: var(--success); background: var(--success-fill); }
-    .quality-controls { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #live-camera-stage .stage { border-radius: 14px; background: #23182e; }
+    #live-camera-stage .stage-message { color: #eee3f6; }
+    #live-camera-preview { object-fit: cover; }
+    .stage-controls {
+      position: absolute;
+      z-index: 1;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 16px), 320px);
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid #fff9;
+      border-radius: 20px;
+      background: #e9d8f6ad;
+      backdrop-filter: blur(12px);
+    }
+    .quality-controls { display: grid; width: 100%; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .quality-controls select { min-width: 0; min-height: 44px; padding-inline: 8px 3px; border-radius: 999px; font-size: .78rem; }
-    #live-camera-quality { color: var(--muted); text-align: center; font-size: .78rem; font-variant-numeric: tabular-nums; }
-    #live-camera-snap { position: relative; align-self: center; width: 58px; height: 58px; padding: 0; }
+    #live-camera-quality { color: var(--ink); text-align: center; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    #live-camera-snap { width: 58px; height: 58px; padding: 0; }
     #live-camera-snap::before { content: ''; width: 36px; height: 36px; border: 2px solid currentColor; border-radius: 50%; }
     #live-camera-status { text-align: center; }
     #photos { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none;
@@ -232,10 +258,10 @@
       #live-camera-snap::before { width: 26px; height: 26px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/send-CmQ8Ty4n.js"></script>
+  <script type="module" crossorigin src="./assets/send-BXOpt9Ed.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-Tpvunbm0.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-TscQ7z9B.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CQ1ZaoWn.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-BvNbbokH.js">
 </head>
 <body>
   <main>
@@ -250,10 +276,8 @@
       <button id="phone-reload" class="icon-button" type="button" aria-label="Neu laden" title="Neu laden" data-i18n-attrs>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>
       </button>
-      <div id="connection-pill">
-        <span class="connection-dot" aria-hidden="true"></span>
-        <span id="connection-state" role="status">Getrennt</span>
-      </div>
+      <span id="connection-indicator" aria-hidden="true"></span>
+      <span id="connection-state" class="visually-hidden" role="status">Getrennt</span>
     </header>
 
     <section id="connection-bar" aria-label="Verbindung" data-i18n-attrs>
@@ -288,14 +312,14 @@
           <span data-i18n>Kamera</span>
         </button>
         <button id="spectator-toggle" type="button" aria-controls="spectator-stage" aria-expanded="false" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <g transform="translate(0 5.6) scale(.2)">
-              <path d="M60 9C31 9 8 13 8 32c0 14 9 22 24 22h12c7 0 9-8 16-8s9 8 16 8h12c15 0 24-8 24-22C112 13 89 9 60 9Z" vector-effect="non-scaling-stroke"/>
-              <g fill="currentColor" stroke="none">
-                <rect x="33" y="21" width="10" height="22" rx="5"/>
-                <rect x="55" y="21" width="10" height="22" rx="5"/>
-                <rect x="77" y="21" width="10" height="22" rx="5"/>
-              </g>
+          <svg viewBox="0 0 120 64" aria-hidden="true" fill="none">
+            <path d="M25 14h70c13 0 21 9 21 20s-8 20-21 20H25C12 54 4 45 4 34s8-20 21-20Z" fill="#c6a9dc"/>
+            <path d="M24 10h72c12 0 20 8 20 19s-8 19-20 19H24C12 48 4 40 4 29s8-19 20-19Z" fill="#ebe0fa" stroke="#b695ce" stroke-width="1.5"/>
+            <path d="M14 24c3-6 7-8 13-8h66c6 0 10 2 13 8" stroke="#fff9ee" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="#9277a8" stroke="#fff3f4" stroke-width="1.2">
+              <rect x="32" y="23" width="10" height="17" rx="5"/>
+              <rect x="55" y="23" width="10" height="17" rx="5"/>
+              <rect x="78" y="23" width="10" height="17" rx="5"/>
             </g>
           </svg>
           <span>Quest Live</span>
@@ -316,36 +340,49 @@
         <button id="live-camera-close" class="icon-button close-mode" type="button" aria-label="Live-Kamera stoppen" title="Live-Kamera stoppen" data-i18n-attrs>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
+        <div class="stage-controls">
+          <div id="live-camera-controls" class="quality-controls">
+            <select id="live-resolution" aria-label="Auflösung" data-i18n-attrs>
+              <option value="480p">480p</option>
+              <option value="720p" selected>720p</option>
+              <option value="1080p">1080p</option>
+            </select>
+            <select id="live-fps" aria-label="Framerate" data-i18n-attrs>
+              <option value="15">15 FPS</option>
+              <option value="24">24 FPS</option>
+              <option value="30" selected>30 FPS</option>
+            </select>
+            <select id="live-bitrate" aria-label="Bitrate" data-i18n-attrs>
+              <option value="500000" data-i18n>0,5 Mbit/s</option>
+              <option value="1500000" selected data-i18n>1,5 Mbit/s</option>
+              <option value="3000000" data-i18n>3,0 Mbit/s</option>
+              <option value="5000000" data-i18n>5,0 Mbit/s</option>
+            </select>
+          </div>
+          <p id="live-camera-quality" hidden></p>
+          <button id="live-camera-snap" class="primary" type="button" aria-label="Foto machen &amp; senden" title="Foto machen &amp; senden" data-i18n-attrs disabled></button>
+        </div>
       </div>
-      <div id="live-camera-controls" class="quality-controls">
-        <select id="live-resolution" aria-label="Auflösung" data-i18n-attrs>
-          <option value="480p">480p</option>
-          <option value="720p" selected>720p</option>
-          <option value="1080p">1080p</option>
-        </select>
-        <select id="live-fps" aria-label="Framerate" data-i18n-attrs>
-          <option value="15">15 FPS</option>
-          <option value="24">24 FPS</option>
-          <option value="30" selected>30 FPS</option>
-        </select>
-        <select id="live-bitrate" aria-label="Bitrate" data-i18n-attrs>
-          <option value="500000" data-i18n>0,5 Mbit/s</option>
-          <option value="1500000" selected data-i18n>1,5 Mbit/s</option>
-          <option value="3000000" data-i18n>3,0 Mbit/s</option>
-          <option value="5000000" data-i18n>5,0 Mbit/s</option>
-        </select>
-      </div>
-      <p id="live-camera-quality" hidden></p>
-      <button id="live-camera-snap" class="primary" type="button" aria-label="Foto machen &amp; senden" title="Foto machen &amp; senden" data-i18n-attrs disabled></button>
     </section>
 
     <section id="spectator-stage" class="mode" aria-label="Quest Live" hidden>
       <div class="stage">
-        <video id="spectator-video" playsinline muted autoplay hidden></video>
-        <img id="spectator-frame" alt="Quest Live-Ansicht" data-i18n-attrs hidden>
+        <div class="spectator-viewport">
+          <video id="spectator-video" playsinline muted autoplay hidden></video>
+          <img id="spectator-frame" alt="Quest Live-Ansicht" data-i18n-attrs hidden>
+        </div>
         <p id="spectator-status" class="stage-message" role="status"></p>
         <p id="spectator-badge">Quest Live</p>
-        <button id="spectator-zoom" type="button">Zoom</button>
+        <div class="spectator-controls">
+          <button id="spectator-zoom" type="button" aria-pressed="false">Zoom</button>
+          <button id="spectator-rotate" class="icon-button" type="button" aria-label="Ansicht um 90° drehen" title="Ansicht um 90° drehen" data-i18n-attrs>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-3 6"/></svg>
+          </button>
+          <select id="spectator-quality" aria-label="Quest Live-Qualität" data-i18n-attrs>
+            <option value="fast" data-i18n>Schnell</option>
+            <option value="sharp" data-i18n>Scharf</option>
+          </select>
+        </div>
         <button id="spectator-close" class="icon-button close-mode" type="button" aria-label="Quest Live beenden" title="Quest Live beenden" data-i18n-attrs>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>

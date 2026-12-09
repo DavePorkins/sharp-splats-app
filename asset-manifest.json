@@ -1,17 +1,17 @@
 {
-  "_GLTFLoader-BTvwfYmE.js": {
-    "file": "assets/GLTFLoader-BTvwfYmE.js",
+  "_GLTFLoader-BUNU-DI9.js": {
+    "file": "assets/GLTFLoader-BUNU-DI9.js",
     "name": "GLTFLoader",
     "imports": [
-      "_OrbitControls-S47B4ew6.js",
+      "_OrbitControls-B90R_IEi.js",
       "_i18n-CAWbMUf1.js"
     ],
     "dynamicImports": [
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js"
     ]
   },
-  "_OrbitControls-S47B4ew6.js": {
-    "file": "assets/OrbitControls-S47B4ew6.js",
+  "_OrbitControls-B90R_IEi.js": {
+    "file": "assets/OrbitControls-B90R_IEi.js",
     "name": "OrbitControls"
   },
   "_i18n-CAWbMUf1.js": {
@@ -22,92 +22,92 @@
     "file": "assets/modulepreload-polyfill-B5Qt9EMX.js",
     "name": "modulepreload-polyfill"
   },
-  "_phone-transfer-DjaV8Zwk.js": {
-    "file": "assets/phone-transfer-DjaV8Zwk.js",
+  "_phone-transfer--oTnN0_X.js": {
+    "file": "assets/phone-transfer--oTnN0_X.js",
     "name": "phone-transfer"
   },
-  "_user-view-CQ2rxB71.js": {
-    "file": "assets/user-view-CQ2rxB71.js",
+  "_user-view-B6YJE5mp.js": {
+    "file": "assets/user-view-B6YJE5mp.js",
     "name": "user-view",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-S47B4ew6.js"
+      "_OrbitControls-B90R_IEi.js"
     ]
   },
   "index.html": {
-    "file": "assets/main-Br6O2oF3.js",
+    "file": "assets/main-CyCPu_Ke.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_user-view-CQ2rxB71.js",
-      "_GLTFLoader-BTvwfYmE.js",
-      "_OrbitControls-S47B4ew6.js",
-      "_phone-transfer-DjaV8Zwk.js",
+      "_user-view-B6YJE5mp.js",
+      "_GLTFLoader-BUNU-DI9.js",
+      "_OrbitControls-B90R_IEi.js",
+      "_phone-transfer--oTnN0_X.js",
       "_i18n-CAWbMUf1.js"
     ],
     "dynamicImports": [
-      "_user-view-CQ2rxB71.js",
+      "_user-view-B6YJE5mp.js",
       "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
-      "_user-view-CQ2rxB71.js"
+      "_user-view-B6YJE5mp.js"
     ],
     "css": [
-      "assets/main-C8invQKT.css"
+      "assets/main-ged22Mpd.css"
     ]
   },
   "mr-lab.html": {
-    "file": "assets/mrLab-DRI2GOOF.js",
+    "file": "assets/mrLab-Dm3ua9YP.js",
     "name": "mrLab",
     "src": "mr-lab.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_OrbitControls-S47B4ew6.js",
-      "_GLTFLoader-BTvwfYmE.js",
+      "_OrbitControls-B90R_IEi.js",
+      "_GLTFLoader-BUNU-DI9.js",
       "_i18n-CAWbMUf1.js"
     ]
   },
   "node_modules/three/examples/jsm/exporters/GLTFExporter.js": {
-    "file": "assets/GLTFExporter-DYsdEPAT.js",
+    "file": "assets/GLTFExporter-DCKZLPZi.js",
     "name": "GLTFExporter",
     "src": "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-S47B4ew6.js"
+      "_OrbitControls-B90R_IEi.js"
     ]
   },
   "send.html": {
-    "file": "assets/send-q7t-TlrW.js",
+    "file": "assets/send-q5du1H1P.js",
     "name": "send",
     "src": "send.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_phone-transfer-DjaV8Zwk.js",
+      "_phone-transfer--oTnN0_X.js",
       "_i18n-CAWbMUf1.js"
     ]
   },
   "share.html": {
-    "file": "assets/share-CMV6Aw8O.js",
+    "file": "assets/share-BehV37n6.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_user-view-CQ2rxB71.js",
-      "_OrbitControls-S47B4ew6.js"
+      "_user-view-B6YJE5mp.js",
+      "_OrbitControls-B90R_IEi.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-pZu4dX_E.js",
+    "file": "assets/voxel-gpu-clay-mesh-C_Ub18Uy.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-S47B4ew6.js",
-      "_GLTFLoader-BTvwfYmE.js",
+      "_OrbitControls-B90R_IEi.js",
+      "_GLTFLoader-BUNU-DI9.js",
       "_i18n-CAWbMUf1.js"
     ]
   }

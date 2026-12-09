@@ -9,12 +9,122 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-B3Yp_wuq.js"></script>
+    <style>
+      #vr-launcher :is(.launcher-link, #launcher-phone-receive),
+      #launcher-offline-hint summary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-inline: clamp(9px, 2.5vw, 14px);
+        border: 1px solid #ffffff3b;
+        border-radius: 999px;
+        background: #222733;
+        color: #edf2f7;
+        box-shadow: inset 0 1px #ffffff18;
+        font-size: .82rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      #vr-launcher #launcher-mr-lab {
+        background: linear-gradient(rgba(190, 56, 72, .24), rgba(190, 56, 72, .24)), #26232a;
+        border-color: rgba(255, 130, 145, .34);
+        color: #fff0f2;
+      }
+
+      #vr-launcher #launcher-phone-receive.primary { background: #e6edf8; color: #11151d; }
+      #vr-launcher :is(.launcher-link, #launcher-phone-receive):hover,
+      #launcher-offline-hint summary:hover { filter: brightness(1.13); }
+      #launcher-offline { text-align: center; }
+      #launcher-offline:not(:has(#launcher-offline-prepare[hidden])) #launcher-offline-hint,
+      #launcher-offline-status:empty { display: none; }
+      #launcher-offline-hint summary { cursor: pointer; list-style: none; }
+      #launcher-offline-hint summary::-webkit-details-marker { display: none; }
+      #launcher-offline-hint p,
+      #launcher-offline-status { margin: 6px 0 0; color: var(--text-muted); font-size: .85rem; }
+      #launcher-offline:has(#launcher-offline-prepare[hidden]) #launcher-offline-hint:not([open]) + #launcher-offline-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      #phone-receive-dialog {
+        --phone-line: #ffffff29;
+        --phone-muted: #b7bfcc;
+        --phone-light: #e6edf8;
+        width: min(440px, calc(100% - 32px));
+        max-height: calc(100dvh - 32px);
+        padding: 20px;
+        border: 1px solid var(--phone-line);
+        border-radius: 22px;
+        background: linear-gradient(148deg, #1d2027f2, #12151cf5);
+        color: #edf2f7;
+        box-shadow: inset 0 1px #ffffff16, 0 24px 60px #0009;
+        overflow: auto;
+      }
+
+      #phone-receive-dialog::backdrop { background: #090b10bc; backdrop-filter: blur(7px); }
+      #phone-receive-title { margin: 0 0 8px; font-size: 1.25rem; }
+      #phone-receive-dialog p { margin: 0 0 10px; font-size: .92rem; color: var(--phone-muted); }
+      .phone-receive-intro { line-height: 1.45; }
+      #phone-receive-url { color: var(--phone-light); font-weight: 650; overflow-wrap: anywhere; }
+      #phone-receive-code, #phone-receive-verify-code {
+        display: block;
+        margin-bottom: 12px;
+        text-align: center;
+        font-size: 1.55rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        letter-spacing: .12em;
+      }
+      #phone-receive-code {
+        padding: 12px;
+        border: 1px solid var(--phone-line);
+        border-radius: 14px;
+        background: #090b10a8;
+        font-size: 1.85rem;
+      }
+      #phone-receive-verify {
+        margin-bottom: 12px;
+        padding: 12px;
+        border: 1px solid var(--phone-line);
+        border-radius: 14px;
+        background: #ffffff08;
+      }
+      #phone-receive-verify label { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+      #phone-receive-dialog :is(input, progress) { accent-color: var(--phone-light); }
+      #phone-receive-dialog :focus-visible { outline-color: var(--phone-light); }
+      #phone-receive-dialog button {
+        min-height: 44px;
+        padding-inline: 14px;
+        border: 1px solid var(--phone-line);
+        border-radius: 999px;
+        background: #222733;
+        color: #edf2f7;
+        font-weight: 650;
+      }
+      #phone-receive-dialog button.primary { background: var(--phone-light); color: #11151d; }
+      #phone-receive-dialog button:not(:disabled):hover { filter: brightness(1.13); }
+      #phone-receive-confirm, #phone-receive-snap { width: 100%; }
+      #phone-receive-camera-wrap { margin-bottom: 12px; }
+      .phone-receive-viewfinder { margin-bottom: 8px; border: 1px solid var(--phone-line); border-radius: 14px; overflow: hidden; }
+      .phone-receive-viewfinder :is(video, img) { width: 100%; max-height: 240px; object-fit: contain; background: #090b10; vertical-align: middle; }
+      #phone-receive-progress { width: 100%; height: 8px; margin-bottom: 8px; }
+      #phone-receive-dialog #phone-receive-count { color: #c1e6d3; font-weight: 650; }
+      .phone-receive-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    </style>
+    <script type="module" crossorigin src="./assets/main-B319wjOJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-WjJi-1AD.js">
-    <link rel="modulepreload" crossorigin href="./assets/user-view-1A8OwPRR.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DmzwKN16.js">
-    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-DHiLQfTs.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-S47B4ew6.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-view-CQ2rxB71.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-D8wpfqoi.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-B0eA8WFn.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-C-uizdEW.js">
     <link rel="stylesheet" crossorigin href="./assets/main-DYJVWfQC.css">
   </head>
   <body>
@@ -30,15 +140,24 @@
           <button id="launcher-reload" data-i18n type="button">Neu laden</button>
           <div id="launcher-xr-graphics" role="group" aria-label="XR-Grafikeinstellungen"></div>
           <button id="launcher-desktop" data-i18n type="button" aria-controls="app">Desktop-Ansicht</button>
-          <a id="launcher-mr-lab" class="launcher-link" href="./mr-lab.html" style="color: var(--text); font-weight: 650; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); display: inline-grid; place-items: center; text-decoration: none;">MR-Lab</a>
-          <a id="launcher-phone-send" class="launcher-link" href="./send.html" style="color: #131f38; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #c3d3ff; display: inline-grid; place-items: center; text-decoration: none;">An Quest senden</a>
-          <button id="launcher-phone-receive" type="button" hidden>Vom Handy empfangen</button>
+          <a id="launcher-mr-lab" class="launcher-link" href="./mr-lab.html">MR-Lab</a>
+          <a id="launcher-phone-send" class="launcher-link" href="./send.html" data-i18n>An Quest senden</a>
+          <button id="launcher-phone-receive" type="button" data-i18n hidden>Handy koppeln</button>
         </div>
         <div id="launcher-offline" hidden>
           <div class="vr-launcher-actions">
-            <button id="launcher-offline-prepare" type="button" aria-describedby="launcher-offline-status" hidden>Offline bereit machen</button>
+            <button id="launcher-offline-prepare" type="button" aria-describedby="launcher-offline-status" data-i18n hidden>Offline bereit machen</button>
           </div>
-          <p id="launcher-offline-status" role="status" style="margin: 6px 0 0; text-align: center; font-size: .85rem;"></p>
+          <details id="launcher-offline-hint">
+            <summary aria-label="Offline verfügbar" title="Offline verfügbar" aria-describedby="launcher-offline-status" data-i18n-attrs>
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7.5 18H6a4 4 0 0 1-.7-7.9 6.8 6.8 0 0 1 13.2 1.5A3.3 3.3 0 0 1 19 18h-1"/>
+                <path d="m9 17 2 2 4-4"/>
+              </svg>
+            </summary>
+            <p data-i18n>Die App und das KI-Modell sind auf diesem Gerät offline nutzbar.</p>
+          </details>
+          <p id="launcher-offline-status" role="status" data-i18n></p>
         </div>
         <button id="launcher-language-toggle" type="button" data-language-pill aria-label="Sprache: Deutsch. Auf Englisch wechseln.">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -50,36 +169,37 @@
       </div>
     </section>
     <div id="app" hidden></div>
-    <dialog id="phone-receive-dialog" aria-labelledby="phone-receive-title" style="max-width: 440px; width: calc(100% - 32px); border-radius: 20px; border: 1px solid rgba(255,255,255,.16); background: #161d2c; color: #eef3ff; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.55);">
-      <h2 id="phone-receive-title" style="margin: 0 0 8px; font-size: 1.25rem;">Sharper Snaps · Foto vom Handy</h2>
-      <p style="margin: 0 0 12px; color: #b9c5df; font-size: .92rem; line-height: 1.45;">
-        Öffne am Handy <a id="phone-receive-url" href="./send.html" target="_blank" rel="noopener" style="color: #bcd3ff; font-weight: 650; word-break: break-all;">send.html</a> und gib diesen 6-stelligen Code ein:
+    <dialog id="phone-receive-dialog" aria-labelledby="phone-receive-title">
+      <h2 id="phone-receive-title" data-i18n>Sharper Snaps · Foto vom Handy</h2>
+      <p class="phone-receive-intro">
+        <span data-i18n>Öffne am Handy</span> <a id="phone-receive-url" href="./send.html" target="_blank" rel="noopener">send.html</a>
+        <span data-i18n>und gib diesen 6-stelligen Code ein:</span>
       </p>
-      <output id="phone-receive-code" aria-label="6-stelliger Verbindungscode" style="display: block; text-align: center; font-size: 2rem; font-weight: 700; letter-spacing: .18em; font-variant-numeric: tabular-nums; padding: 12px; border-radius: 14px; background: rgba(7,11,20,.7); border: 1px solid rgba(255,255,255,.14); margin-bottom: 12px;">––– –––</output>
-      <p id="phone-receive-status" role="status" style="margin: 0 0 10px; font-size: .92rem; color: #d6e1fa;">Bereit</p>
-      <div id="phone-receive-verify" hidden style="padding: 12px; border-radius: 14px; background: rgba(195,211,255,.1); border: 1px solid rgba(195,211,255,.28); margin-bottom: 12px;">
-        <p style="margin: 0 0 8px; font-size: .88rem; color: #d6e1fa;">Sicherheitsnummer mit dem Handy abgleichen:</p>
-        <output id="phone-receive-verify-code" aria-label="Sicherheitsnummer" style="display: block; text-align: center; font-size: 1.55rem; font-weight: 700; letter-spacing: .16em; font-variant-numeric: tabular-nums; margin-bottom: 10px;"></output>
-        <label style="display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .88rem; color: #d6e1fa; cursor: pointer;">
+      <output id="phone-receive-code" aria-label="6-stelliger Verbindungscode" data-i18n data-i18n-attrs>––– –––</output>
+      <p id="phone-receive-status" role="status" data-i18n>Bereit</p>
+      <div id="phone-receive-verify" hidden>
+        <p data-i18n>Sicherheitsnummer mit dem Handy abgleichen:</p>
+        <output id="phone-receive-verify-code" aria-label="Sicherheitsnummer" data-i18n-attrs></output>
+        <label data-i18n>
           <input id="phone-receive-remember" type="checkbox" checked>
           Gerät merken (automatisch wieder koppeln)
         </label>
-        <button id="phone-receive-confirm" type="button" class="primary" style="width: 100%; min-height: 44px;">Nummer stimmt überein</button>
+        <button id="phone-receive-confirm" type="button" class="primary" data-i18n>Nummer stimmt überein</button>
       </div>
-      <div id="phone-receive-camera-wrap" hidden style="margin-bottom: 12px;">
-        <div style="position: relative; border-radius: 14px; overflow: hidden; background: #090f1a; border: 1px solid rgba(255,255,255,.14); margin-bottom: 8px;">
-          <video id="phone-receive-video" muted playsinline autoplay hidden style="width: 100%; max-height: 240px; object-fit: contain; background: #090f1a; vertical-align: middle;"></video>
-          <img id="phone-receive-preview" alt="Live-Kamera-Vorschau" hidden style="width: 100%; max-height: 240px; object-fit: contain; background: #090f1a; vertical-align: middle;">
+      <div id="phone-receive-camera-wrap" hidden>
+        <div class="phone-receive-viewfinder">
+          <video id="phone-receive-video" muted playsinline autoplay hidden></video>
+          <img id="phone-receive-preview" alt="Live-Kamera-Vorschau" data-i18n-attrs hidden>
         </div>
-        <button id="phone-receive-snap" type="button" class="primary" style="width: 100%; min-height: 44px;">Foto auslösen</button>
+        <button id="phone-receive-snap" type="button" class="primary" data-i18n>Foto auslösen</button>
       </div>
-      <progress id="phone-receive-progress" max="1" value="0" hidden style="width: 100%; height: 8px; margin-bottom: 8px;"></progress>
-      <p id="phone-receive-count" role="status" hidden style="margin: 0 0 12px; color: #a8e8c2; font-weight: 650; font-size: .92rem;"></p>
-      <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
-        <button id="phone-receive-disconnect" type="button" hidden style="min-height: 44px;">Trennen</button>
-        <button id="phone-receive-forget" type="button" hidden style="min-height: 44px;">Gerät vergessen</button>
-        <button id="phone-receive-new" type="button" style="min-height: 44px;">Neuer Code</button>
-        <button id="phone-receive-close" type="button" class="primary" style="min-height: 44px;">Schließen</button>
+      <progress id="phone-receive-progress" max="1" value="0" hidden></progress>
+      <p id="phone-receive-count" role="status" data-i18n hidden></p>
+      <div class="phone-receive-actions">
+        <button id="phone-receive-disconnect" type="button" data-i18n hidden>Trennen</button>
+        <button id="phone-receive-forget" type="button" data-i18n hidden>Gerät vergessen</button>
+        <button id="phone-receive-new" type="button" data-i18n>Neuer Code</button>
+        <button id="phone-receive-close" type="button" class="primary" data-i18n>Schließen</button>
       </div>
     </dialog>
     <template id="ai-model-cache-template">

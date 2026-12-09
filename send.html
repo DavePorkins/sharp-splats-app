@@ -145,6 +145,7 @@
       font-size: .82rem;
     }
     .action-deck svg { width: 29px; height: 29px; color: var(--accent); }
+    .action-deck img.quest-icon { width: 46px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(72, 42, 98, .18)); }
     .mode { gap: 7px; }
     .stage {
       position: relative;
@@ -184,7 +185,8 @@
     #spectator-stage[data-rotation="1"] { --spectator-rotation: 90deg; }
     #spectator-stage[data-rotation="2"] { --spectator-rotation: 180deg; }
     #spectator-stage[data-rotation="3"] { --spectator-rotation: 270deg; }
-    #spectator-stage[data-zoom="true"] :is(#spectator-video, #spectator-frame) { object-fit: cover; object-position: 72% 50%; }
+    #spectator-stage[data-zoom="true"] :is(#spectator-video, #spectator-frame) { object-fit: cover; object-position: 100% 58%; }
+    #spectator-stage[data-zoom="true"]:is([data-rotation="1"], [data-rotation="3"]) :is(#spectator-video, #spectator-frame) { object-position: 92% 80%; }
     .spectator-controls {
       position: absolute;
       z-index: 1;
@@ -311,14 +313,7 @@
           <span data-i18n>Kamera</span>
         </button>
         <button id="spectator-toggle" type="button" aria-controls="spectator-stage" aria-expanded="false" disabled>
-          <svg viewBox="0 0 120 72" aria-hidden="true" fill="none">
-            <path d="M12 25c-4 1-7 5-7 11s3 10 7 11l7-2V27l-7-2Z" fill="#c7b0e2"/>
-            <path d="M108 25c4 1 7 5 7 11s-3 10-7 11l-7-2V27l7-2Z" fill="#c7b0e2"/>
-            <path d="M15 33C15 15 32 8 60 8s45 7 45 25c0 18-11 30-27 30-9 0-12-8-18-8s-9 8-18 8c-16 0-27-12-27-30Z" fill="#f1e7fc" stroke="#b89bd6" stroke-width="1.8"/>
-            <path d="M21 33c0-14 14-19 39-19s39 5 39 19c0 14-8 23-21 23-8 0-11-7-18-7s-10 7-18 7c-13 0-21-9-21-23Z" fill="#462d66"/>
-            <path d="M27 27c4-7 15-10 33-10 11 0 21 1 28 5-16 3-36 14-55 21-5-4-8-10-6-16Z" fill="#fff7ff" fill-opacity=".36"/>
-            <path d="M31 22c7-3 17-4.5 29-4.5 12 0 22 1.5 29 4.5" stroke="#fffbff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img class="quest-icon" src="./quest3-icon.png" alt="" width="46" height="26" decoding="async">
           <span>Quest Live</span>
         </button>
       </div>

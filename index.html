@@ -9,14 +9,14 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./SharpSplats.ico" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-CyCPu_Ke.js"></script>
+    <script type="module" crossorigin src="./assets/main-DWQg6kK2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-B90R_IEi.js">
-    <link rel="modulepreload" crossorigin href="./assets/user-view-B6YJE5mp.js">
-    <link rel="modulepreload" crossorigin href="./assets/i18n-CAWbMUf1.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-BUNU-DI9.js">
-    <link rel="modulepreload" crossorigin href="./assets/phone-transfer--oTnN0_X.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-ged22Mpd.css">
+    <link rel="modulepreload" crossorigin href="./assets/user-view-CtSddfCK.js">
+    <link rel="modulepreload" crossorigin href="./assets/i18n-BQrG7OKo.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-VM7De1r2.js">
+    <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CJ52SfQn.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-DbgPUpxR.css">
   </head>
   <body>
     <section id="vr-launcher" aria-labelledby="vr-launch-title">
@@ -27,7 +27,7 @@
           <button id="launcher-vr" type="button" disabled>
             <span class="vr-headset-icon" aria-hidden="true">
               <svg viewBox="0 0 120 64" fill="none">
-                <path d="M26 10h68c11 0 18 7 18 18v11c0 10-7 16-17 16H74c-4 0-6-2-9-5a7 7 0 0 0-10 0c-3 3-5 5-9 5H25c-10 0-17-6-17-16V28c0-11 7-18 18-18Z" fill="#fffbf6" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M60 9C31 9 8 13 8 32c0 14 9 22 24 22h12c7 0 9-8 16-8s9 8 16 8h12c15 0 24-8 24-22C112 13 89 9 60 9Z" fill="#fffbf6" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
                 <g fill="currentColor">
                   <rect x="33" y="21" width="10" height="22" rx="5"/>
                   <rect x="55" y="21" width="10" height="22" rx="5"/>
@@ -37,13 +37,26 @@
             </span>
             <span class="vr-btn-text" data-i18n>Lädt …</span>
           </button>
+          <a id="launcher-mobile-connect" class="launcher-mobile-cta" href="./send.html" hidden>
+            <span class="vr-headset-icon" aria-hidden="true">
+              <svg viewBox="0 0 120 64" fill="none">
+                <path d="M60 9C31 9 8 13 8 32c0 14 9 22 24 22h12c7 0 9-8 16-8s9 8 16 8h12c15 0 24-8 24-22C112 13 89 9 60 9Z" fill="#fffbf6" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                <g fill="currentColor">
+                  <rect x="33" y="21" width="10" height="22" rx="5"/>
+                  <rect x="55" y="21" width="10" height="22" rx="5"/>
+                  <rect x="77" y="21" width="10" height="22" rx="5"/>
+                </g>
+              </svg>
+            </span>
+            <span class="vr-btn-text" data-i18n>Mit Quest verbinden</span>
+          </a>
           <button id="launcher-passthrough" type="button" aria-label="Passthrough (AR)" title="Passthrough (AR)" aria-pressed="false" hidden>AR</button>
         </div>
         <p id="launcher-vr-status" class="vr-launcher-step" role="status" aria-live="polite">&nbsp;</p>
         <div class="vr-launcher-actions">
           <button id="launcher-reload" class="launcher-icon" aria-label="Neu laden" title="Neu laden" data-i18n-attrs type="button">
             <svg class="icon-reload-normal" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-13-3L4 9m0 0V4m0 5h5m-5 6a8 8 0 0 0 13 3l3-3m0 0v5m0-5h-5"/></svg>
-            <svg class="icon-reload-update" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-13-3L4 9m0 0V4m0 5h5m-5 6a8 8 0 0 0 13 3l3-3m0 0v5m0-5h-5M12 8v7m-2-2 2 2 2-2m-4 4h4"/></svg>
+            <svg class="icon-reload-update" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8A9.5 9.5 0 1 0 21.3 14M20.5 4v4h-4"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M9 17h6" stroke-width="2"/></svg>
           </button>
           <div id="launcher-xr-graphics" role="group" aria-label="XR-Grafikeinstellungen" data-i18n-attrs></div>
           <a id="launcher-mr-lab" class="launcher-icon launcher-link" href="./mr-lab.html" aria-label="MR-Lab" title="MR-Lab">
@@ -69,8 +82,8 @@
             <details id="launcher-offline-hint">
               <summary aria-label="Offline verfügbar" title="Offline verfügbar" aria-describedby="launcher-offline-status" data-i18n-attrs>
                 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7.5 18H6a4 4 0 0 1-.7-7.9 6.8 6.8 0 0 1 13.2 1.5A3.3 3.3 0 0 1 19 18h-1"/>
-                  <path d="m9 17 2 2 4-4"/>
+                  <path d="M6.5 19a4.5 4.5 0 0 1-.8-8.93A6 6 0 0 1 17.4 9.4 4.85 4.85 0 1 1 18 19Z"/>
+                  <path d="m9 13.5 2 2 4-4"/>
                 </svg>
               </summary>
               <p data-i18n>Die App und das KI-Modell sind auf diesem Gerät offline nutzbar.</p>

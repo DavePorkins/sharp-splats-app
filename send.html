@@ -43,6 +43,9 @@
     p, h1 { margin: 0; }
     h1 {
       flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font: 700 clamp(1.05rem, 5vw, 1.3rem)/1.1 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
       letter-spacing: -.05em;
       white-space: nowrap;
@@ -69,6 +72,7 @@
     button:disabled { opacity: .48; cursor: default; }
     .back, .icon-button { width: 44px; padding: 0; flex: 0 0 auto; }
     .top-bar .back { width: clamp(34px, 10vw, 44px); }
+    #phone-reload { width: clamp(36px, 10vw, 44px); min-height: 0; aspect-ratio: 1; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .primary { background: var(--primary); }
     svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor;
@@ -113,7 +117,9 @@
     #verification, .connection-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
     #verification p { flex: 1 1 100%; color: var(--muted); font-size: .82rem; }
     #verification-code { width: auto; min-width: 7ch; background: #fffafcaa; }
+    .connection-controls { align-items: flex-start; flex-direction: column; }
     .connection-controls button, #confirm { font-size: .8rem; }
+    #forget-pairing { white-space: nowrap; }
     .remember { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: .82rem; }
     .remember input { accent-color: var(--accent); width: 17px; height: 17px; }
     #connection-message { color: var(--muted); font-size: .82rem; }
@@ -187,16 +193,21 @@
     progress { width: 100%; height: 6px; accent-color: var(--accent); }
     .photo button { font-size: .8rem; }
 
+    @media (max-width: 390px) {
+      .top-bar { gap: 4px; }
+      #connection-toggle svg { display: none; }
+    }
+
     @media (max-height: 430px) {
       main, .mode { gap: 4px; }
       #live-camera-snap { width: 44px; height: 44px; }
       #live-camera-snap::before { width: 26px; height: 26px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/send-q5du1H1P.js"></script>
+  <script type="module" crossorigin src="./assets/send-CeU8aMaD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer--oTnN0_X.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-CAWbMUf1.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CJ52SfQn.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-BQrG7OKo.js">
 </head>
 <body>
   <main>
@@ -207,6 +218,9 @@
       <h1>Sharper Snaps</h1>
       <button id="phone-language" type="button" aria-label="Sprache: Deutsch. Auf Englisch wechseln.">
         <span data-language-option="de" aria-hidden="true">DE</span><span aria-hidden="true">/</span><span data-language-option="en" aria-hidden="true">EN</span>
+      </button>
+      <button id="phone-reload" class="icon-button" type="button" aria-label="Neu laden" title="Neu laden" data-i18n-attrs>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>
       </button>
       <button id="connection-toggle" type="button" aria-controls="connection-drawer" aria-expanded="true" title="Verbindung" data-i18n-attrs>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 2-2a4 4 0 0 1 6 6l-3 3m-1 1-2 2a4 4 0 0 1-6-6l3-3m0 6 6-6"/></svg>
@@ -232,9 +246,8 @@
         <label id="remember-choice" class="remember">
           <input id="remember-device" type="checkbox" checked><span data-i18n>Gerät dauerhaft merken</span>
         </label>
-        <button id="disconnect" type="button" hidden data-i18n>Verbindung trennen</button>
-        <button id="forget-pairing" type="button" hidden data-i18n>Gerät vergessen / Neu koppeln</button>
-        <button id="reconnect" type="button" hidden data-i18n>Mit gemerktem Gerät verbinden</button>
+        <button id="reconnect" class="primary" type="button" hidden>Mit Quest verbinden</button>
+        <button id="forget-pairing" type="button" hidden data-i18n>Neu koppeln</button>
       </div>
     </section>
 
@@ -251,10 +264,14 @@
         </button>
         <button id="spectator-toggle" type="button" aria-controls="spectator-stage" aria-expanded="false" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5.5 6h13A3.5 3.5 0 0 1 22 9.5v4.8a3.2 3.2 0 0 1-3.2 3.2h-3.4c-.8 0-1.4-.4-2-1a2 2 0 0 0-2.8 0c-.6.6-1.2 1-2 1H5.2A3.2 3.2 0 0 1 2 14.3V9.5A3.5 3.5 0 0 1 5.5 6Z"/>
-            <rect x="6.4" y="9.2" width="2.2" height="5.2" rx="1.1" fill="currentColor" stroke="none"/>
-            <rect x="10.9" y="9.2" width="2.2" height="5.2" rx="1.1" fill="currentColor" stroke="none"/>
-            <rect x="15.4" y="9.2" width="2.2" height="5.2" rx="1.1" fill="currentColor" stroke="none"/>
+            <g transform="translate(0 5.6) scale(.2)">
+              <path d="M60 9C31 9 8 13 8 32c0 14 9 22 24 22h12c7 0 9-8 16-8s9 8 16 8h12c15 0 24-8 24-22C112 13 89 9 60 9Z" vector-effect="non-scaling-stroke"/>
+              <g fill="currentColor" stroke="none">
+                <rect x="33" y="21" width="10" height="22" rx="5"/>
+                <rect x="55" y="21" width="10" height="22" rx="5"/>
+                <rect x="77" y="21" width="10" height="22" rx="5"/>
+              </g>
+            </g>
           </svg>
           <span>Quest Live</span>
         </button>

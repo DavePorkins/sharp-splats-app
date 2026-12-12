@@ -22,8 +22,8 @@
     "file": "assets/modulepreload-polyfill-B5Qt9EMX.js",
     "name": "modulepreload-polyfill"
   },
-  "_phone-transfer-CHgyXhjK.js": {
-    "file": "assets/phone-transfer-CHgyXhjK.js",
+  "_phone-transfer-YbsbkQrA.js": {
+    "file": "assets/phone-transfer-YbsbkQrA.js",
     "name": "phone-transfer"
   },
   "_user-view-2Eduuo4b.js": {
@@ -35,7 +35,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-BJHI7xwR.js",
+    "file": "assets/main-D8sWJOsG.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
@@ -44,7 +44,7 @@
       "_user-view-2Eduuo4b.js",
       "_GLTFLoader-CTaKDWpo.js",
       "_OrbitControls-B90R_IEi.js",
-      "_phone-transfer-CHgyXhjK.js",
+      "_phone-transfer-YbsbkQrA.js",
       "_i18n-nusmK4Ks.js"
     ],
     "dynamicImports": [
@@ -79,13 +79,13 @@
     ]
   },
   "send.html": {
-    "file": "assets/send-BgxHtjgH.js",
+    "file": "assets/send-D7o_0T7Q.js",
     "name": "send",
     "src": "send.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_phone-transfer-CHgyXhjK.js",
+      "_phone-transfer-YbsbkQrA.js",
       "_i18n-nusmK4Ks.js"
     ]
   },

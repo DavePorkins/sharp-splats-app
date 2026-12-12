@@ -223,6 +223,36 @@
       font-weight: 650;
     }
     #spectator-badge[data-live="true"] { color: var(--success); background: var(--success-fill); }
+    #spectator-viewport { touch-action: none; user-select: none; }
+    #spectator-viewport[data-movable="true"] { cursor: grab; }
+    #spectator-viewport[data-movable="true"]:active { cursor: grabbing; }
+    #spectator-viewport :is(video, img) { pointer-events: none; }
+    #spectator-stage #spectator-viewport[data-ready="true"] :is(video, img) {
+      width: var(--live-w); height: var(--live-h);
+      transform: translate(-50%, -50%) translate(var(--live-x), var(--live-y)) rotate(var(--spectator-rotation, 0deg));
+    }
+    #spectator-stage[data-expanded="true"] {
+      position: fixed; inset: 0; z-index: 20; background: #000; width: 100%; height: 100dvh;
+    }
+    #spectator-stage[data-expanded="true"] .stage {
+      border: none; border-radius: 0; background: #000; box-shadow: none;
+    }
+    #spectator-stage[data-expanded="true"] .spectator-controls {
+      top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left));
+      right: calc(60px + env(safe-area-inset-right));
+    }
+    #spectator-stage[data-expanded="true"] .close-mode {
+      top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+    }
+    #spectator-stage[data-quiet="true"] :is(.spectator-controls, #spectator-badge, .close-mode) {
+      opacity: 0; pointer-events: none;
+    }
+    #spectator-stage[data-quiet="true"] #spectator-viewport { cursor: none; }
+    #spectator-fullscreen[aria-pressed="false"] .shrink, #spectator-fullscreen[aria-pressed="true"] .expand { display: none; }
+    #spectator-notice {
+      position: absolute; bottom: 58px; justify-self: center; padding: 8px 16px;
+      color: white; background: #17101ee6; border-radius: 999px; pointer-events: none; font-size: .85rem;
+    }
     #live-camera-stage .stage { border-radius: 14px; background: #23182e; }
     #live-camera-stage .stage-message { color: #eee3f6; }
     #live-camera-preview { object-fit: cover; }
@@ -271,10 +301,10 @@
       #live-camera-snap::before { width: 26px; height: 26px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/send-TqmHmCYT.js"></script>
+  <script type="module" crossorigin src="./assets/send-h8TitDWF.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-iHzSzj9_.js">
   <link rel="modulepreload" crossorigin href="./assets/phone-transfer-YbsbkQrA.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-C9OJPzvT.js">
 </head>
 <body>
   <main>
@@ -370,13 +400,20 @@
 
     <section id="spectator-stage" class="mode" aria-label="Quest Live" hidden>
       <div class="stage">
-        <div class="spectator-viewport">
+        <div id="spectator-viewport" class="spectator-viewport">
           <video id="spectator-video" playsinline muted autoplay hidden></video>
           <img id="spectator-frame" alt="Quest Live-Ansicht" data-i18n-attrs hidden>
         </div>
         <p id="spectator-status" class="stage-message" role="status"></p>
         <p id="spectator-badge">Quest Live</p>
+        <p id="spectator-notice" role="status" hidden></p>
         <div class="spectator-controls">
+          <button id="spectator-fullscreen" class="icon-button" type="button" aria-label="Vollbild" title="Vollbild" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand" d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><path class="shrink" d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></svg>
+          </button>
+          <button id="spectator-photo" class="icon-button" type="button" aria-label="Livebild als PNG speichern" title="Livebild als PNG speichern" data-i18n-attrs disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
           <button id="spectator-zoom" type="button" aria-pressed="false">Zoom</button>
           <button id="spectator-rotate" class="icon-button" type="button" aria-label="Ansicht um 90° drehen" title="Ansicht um 90° drehen" data-i18n-attrs>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>

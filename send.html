@@ -18,6 +18,7 @@
       --accent: #703e99;
       --glass: #fffdf6cc;
       --primary: linear-gradient(116deg, #ffbcbb, #eab5f1 55%, #c6b0fa);
+      --soft-pastel: linear-gradient(116deg, #ffeaf2ee, #f2e8ffee 55%, #e3f4ffee);
       --success: #1f7a5a;
       --success-fill: #dcf7ec;
       --error: #b43b4e;
@@ -126,11 +127,21 @@
     .connection-controls { display: flex; align-items: center; gap: 8px; }
     .connection-controls button, #confirm { font-size: .8rem; }
     #reconnect { flex: 1; }
+    #reconnect[data-state="searching"] {
+      background: var(--soft-pastel);
+      border-color: #703e9938;
+      color: #51316b;
+    }
     #forget-pairing { flex: 0 0 auto; white-space: nowrap; }
+    #forget-pairing[data-confirm="true"] {
+      background: var(--error-fill);
+      border-color: #b43b4e59;
+      color: var(--error);
+    }
     .remember { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; font-size: .82rem; }
     .remember input { accent-color: var(--accent); width: 17px; height: 17px; }
     #connection-message { color: var(--muted); font-size: .82rem; }
-    #connection-message[data-kind="error"] { color: var(--error); }
+    #connection-message:is([data-kind="error"], [data-kind="confirm"]) { color: var(--error); }
 
     #capture-workflows, .mode { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 10px; }
     .action-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: none; }
@@ -260,10 +271,10 @@
       #live-camera-snap::before { width: 26px; height: 26px; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/send-Db8ClfF2.js"></script>
+  <script type="module" crossorigin src="./assets/send-CmtNUBTx.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CQ1ZaoWn.js">
-  <link rel="modulepreload" crossorigin href="./assets/i18n-BvNbbokH.js">
+  <link rel="modulepreload" crossorigin href="./assets/phone-transfer-4IeUWo9B.js">
+  <link rel="modulepreload" crossorigin href="./assets/i18n-nusmK4Ks.js">
 </head>
 <body>
   <main>
@@ -297,7 +308,7 @@
       </label>
       <div id="connection-controls" class="connection-controls" hidden>
         <button id="reconnect" class="primary" type="button">Mit Quest verbinden</button>
-        <button id="forget-pairing" type="button" data-i18n>Pairing zurücksetzen</button>
+        <button id="forget-pairing" type="button">Pairing zurücksetzen</button>
       </div>
     </section>
 

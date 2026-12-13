@@ -1,0 +1,14 @@
+{
+  "id": "./send.html",
+  "name": "Sharper Snaps",
+  "short_name": "Sharper Snaps",
+  "display": "standalone",
+  "start_url": "./send.html",
+  "scope": "./",
+  "theme_color": "#ffd6e8",
+  "background_color": "#ffd6e8",
+  "icons": [
+    { "src": "./snaps-icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "./snaps-icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

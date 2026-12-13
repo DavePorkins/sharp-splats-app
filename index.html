@@ -9,14 +9,23 @@
     <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <title>Sharper Splats</title>
-    <script type="module" crossorigin src="./assets/main-CpPs5QIF.js"></script>
+    <script>
+      // Capture the install offer while the viewer module is still loading.
+      window.addEventListener('beforeinstallprompt', event => {
+        if (!event.isTrusted || typeof event.prompt !== 'function') return;
+        event.preventDefault();
+        window.deferredPwaInstallPrompt = event;
+      });
+      window.addEventListener('appinstalled', () => { window.deferredPwaInstallPrompt = null; });
+    </script>
+    <script type="module" crossorigin src="./assets/main-DIa5YR81.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-mUfWndvN.js">
     <link rel="modulepreload" crossorigin href="./assets/user-view-DNzyie4K.js">
     <link rel="modulepreload" crossorigin href="./assets/i18n-DO9_bR-J.js">
     <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CDJagwSD.js">
     <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CMIsBczt.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-B5_zoORA.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-B4Zubn-t.css">
   </head>
   <body>
     <section id="vr-launcher" aria-labelledby="vr-launch-title">
@@ -77,6 +86,12 @@
             </details>
             <p id="launcher-offline-status" role="status" data-i18n></p>
           </div>
+        </div>
+        <div class="vr-launcher-installs">
+          <button id="launcher-pwa-install" type="button" hidden>App installieren</button>
+          <a id="launcher-quest-apk" href="https://github.com/DavePorkins/sharp-splats-app/releases/latest/download/SharperSplats-Quest.apk"
+            download="SharperSplats-Quest.apk" rel="noopener"
+            title="Ohne PC auf der Quest installieren. Dateien → Downloads → Öffnen mit Paketinstaller." hidden>Quest-App (APK)</a>
         </div>
         <p id="launcher-notice" role="status" hidden></p>
       </div>

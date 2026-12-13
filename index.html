@@ -18,14 +18,14 @@
       });
       window.addEventListener('appinstalled', () => { window.deferredPwaInstallPrompt = null; });
     </script>
-    <script type="module" crossorigin src="./assets/main-DIa5YR81.js"></script>
+    <script type="module" crossorigin src="./assets/main-qOxy5Biz.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-mUfWndvN.js">
     <link rel="modulepreload" crossorigin href="./assets/user-view-DNzyie4K.js">
     <link rel="modulepreload" crossorigin href="./assets/i18n-DO9_bR-J.js">
     <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CDJagwSD.js">
     <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CMIsBczt.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-B4Zubn-t.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-DAa6jyIQ.css">
   </head>
   <body>
     <section id="vr-launcher" aria-labelledby="vr-launch-title">
@@ -92,9 +92,64 @@
           <a id="launcher-quest-apk" href="https://github.com/DavePorkins/sharp-splats-app/releases/latest/download/SharperSplats-Quest.apk"
             download="SharperSplats-Quest.apk" rel="noopener"
             title="Ohne PC auf der Quest installieren. Dateien → Downloads → Öffnen mit Paketinstaller." hidden>Quest-App (APK)</a>
+          <button id="launcher-quest-tools" type="button" aria-haspopup="dialog" aria-controls="quest-tools-dialog" hidden>
+            <span class="quest-tools-dot" aria-hidden="true"></span>Quest-Tools
+          </button>
         </div>
         <p id="launcher-notice" role="status" hidden></p>
       </div>
+      <dialog id="quest-tools-dialog" aria-labelledby="quest-tools-title">
+        <div class="quest-tools-heading">
+          <h2 id="quest-tools-title">Quest-Tools</h2>
+          <form method="dialog"><button type="submit" aria-label="Schließen" autofocus>×</button></form>
+        </div>
+        <div class="quest-tools-section">
+          <div class="quest-tools-heading">
+            <h3>Wireless ADB</h3>
+            <span class="quest-tools-badge"><span class="quest-tools-dot" aria-hidden="true"></span><span id="quest-adb-status" role="status">Einmalig koppeln</span></span>
+          </div>
+          <div class="quest-tools-actions">
+            <button id="quest-adb-settings" type="button">Wireless Debugging nebenan öffnen</button>
+            <button id="quest-adb-reconnect" type="button">Neu verbinden</button>
+          </div>
+          <form id="quest-adb-pair" class="quest-tools-actions">
+            <label for="quest-adb-code">6-stelliger Kopplungscode</label>
+            <input id="quest-adb-code" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required>
+            <button id="quest-adb-pair-submit" type="submit" disabled>Koppeln</button>
+          </form>
+          <p id="quest-tools-message" role="status"></p>
+        </div>
+        <p id="quest-tools-adb-hint">Kopple deine Quest oder verbinde sie erneut, um die System- und Leistungsregler zu verwenden.</p>
+        <fieldset id="quest-system-toggles" class="quest-tools-section" aria-describedby="quest-tools-adb-hint" disabled>
+          <legend>System-Toggles</legend>
+          <label class="quest-tools-setting">Näherungssensor aus <input type="checkbox" role="switch" data-quest-control="proximityDisabled"></label>
+          <label class="quest-tools-setting">Boundary pausieren <input type="checkbox" role="switch" data-quest-control="boundaryPaused"></label>
+          <label class="quest-tools-setting">OVR Metrics Overlay <input type="checkbox" role="switch" data-quest-control="ovrMetrics"></label>
+        </fieldset>
+        <fieldset id="quest-performance" class="quest-tools-section" aria-describedby="quest-tools-adb-hint" disabled>
+          <legend>Performance-Boost</legend>
+          <div class="quest-tools-actions">
+            <button type="button" data-quest-preset="default">Standard</button>
+            <button type="button" data-quest-preset="sharp90">Scharf 90 Hz</button>
+            <button type="button" data-quest-preset="maxBoost">Max Boost</button>
+          </div>
+          <div class="quest-tools-performance-grid">
+            <label class="quest-tools-setting">CPU-Level <select data-quest-control="cpuLevel">
+              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select></label>
+            <label class="quest-tools-setting">GPU-Level <select data-quest-control="gpuLevel">
+              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select></label>
+            <label class="quest-tools-setting">Bildrate <select data-quest-control="refreshRate">
+              <option value="auto">Auto</option><option value="72">72 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option>
+            </select></label>
+            <label class="quest-tools-setting">Foveation <select data-quest-control="foveation">
+              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select></label>
+          </div>
+          <button type="button" data-quest-preset="default">Zurücksetzen</button>
+        </fieldset>
+      </dialog>
     </section>
     <div id="app" hidden></div>
     <dialog id="phone-receive-dialog" aria-labelledby="phone-receive-title">

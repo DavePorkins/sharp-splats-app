@@ -18,14 +18,14 @@
       });
       window.addEventListener('appinstalled', () => { window.deferredPwaInstallPrompt = null; });
     </script>
-    <script type="module" crossorigin src="./assets/main-qOxy5Biz.js"></script>
+    <script type="module" crossorigin src="./assets/main-BfjoOBba.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-mUfWndvN.js">
     <link rel="modulepreload" crossorigin href="./assets/user-view-DNzyie4K.js">
     <link rel="modulepreload" crossorigin href="./assets/i18n-DO9_bR-J.js">
     <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CDJagwSD.js">
     <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CMIsBczt.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-DAa6jyIQ.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-BvA4HThn.css">
   </head>
   <body>
     <section id="vr-launcher" aria-labelledby="vr-launch-title">
@@ -121,33 +121,58 @@
         </div>
         <p id="quest-tools-adb-hint">Kopple deine Quest oder verbinde sie erneut, um die System- und Leistungsregler zu verwenden.</p>
         <fieldset id="quest-system-toggles" class="quest-tools-section" aria-describedby="quest-tools-adb-hint" disabled>
-          <legend>System-Toggles</legend>
-          <label class="quest-tools-setting">Näherungssensor aus <input type="checkbox" role="switch" data-quest-control="proximityDisabled"></label>
-          <label class="quest-tools-setting">Boundary pausieren <input type="checkbox" role="switch" data-quest-control="boundaryPaused"></label>
-          <label class="quest-tools-setting">OVR Metrics Overlay <input type="checkbox" role="switch" data-quest-control="ovrMetrics"></label>
+          <legend>System</legend>
+          <label class="quest-tools-setting">
+            Näherungssensor
+            <span class="quest-tools-switch">
+              <input type="checkbox" role="switch" data-quest-switch="proximity">
+              <span class="quest-tools-switch-state" aria-hidden="true"><span>AN</span><span>AUS</span></span>
+            </span>
+          </label>
+          <label class="quest-tools-setting">
+            Guardian / Boundary
+            <span class="quest-tools-switch">
+              <input type="checkbox" role="switch" data-quest-switch="guardian">
+              <span class="quest-tools-switch-state" aria-hidden="true"><span>AN</span><span>AUS</span></span>
+            </span>
+          </label>
+          <label class="quest-tools-setting">
+            OVR Metrics Overlay
+            <span class="quest-tools-switch">
+              <input type="checkbox" role="switch" data-quest-switch="metrics">
+              <span class="quest-tools-switch-state" aria-hidden="true"><span>AN</span><span>AUS</span></span>
+            </span>
+          </label>
         </fieldset>
         <fieldset id="quest-performance" class="quest-tools-section" aria-describedby="quest-tools-adb-hint" disabled>
-          <legend>Performance-Boost</legend>
-          <div class="quest-tools-actions">
-            <button type="button" data-quest-preset="default">Standard</button>
-            <button type="button" data-quest-preset="sharp90">Scharf 90 Hz</button>
-            <button type="button" data-quest-preset="maxBoost">Max Boost</button>
+          <legend>Leistung</legend>
+          <div class="quest-tools-resolution">
+            <label class="quest-tools-setting">Auflösung
+              <select id="quest-resolution-width" aria-describedby="quest-resolution-dimensions">
+                <option value="1680">1680 px</option><option value="2048">2048 px</option>
+                <option value="2560">2560 px</option><option value="3072">3072 px</option>
+              </select>
+            </label>
+            <div class="quest-tools-aspect" role="group" aria-label="Seitenverhältnis">
+              <label><input type="radio" name="quest-resolution-aspect" value="portrait" checked><span>Hochformat</span></label>
+              <label><input type="radio" name="quest-resolution-aspect" value="square"><span>Quadrat</span></label>
+            </div>
+            <output id="quest-resolution-dimensions" aria-label="Auflösung in Pixeln" for="quest-resolution-width">1680 × 1760 px</output>
           </div>
           <div class="quest-tools-performance-grid">
-            <label class="quest-tools-setting">CPU-Level <select data-quest-control="cpuLevel">
-              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            <label class="quest-tools-setting">Bildrate <select data-quest-control="refreshRate">
+              <option value="72">72 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option>
             </select></label>
             <label class="quest-tools-setting">GPU-Level <select data-quest-control="gpuLevel">
-              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
             </select></label>
-            <label class="quest-tools-setting">Bildrate <select data-quest-control="refreshRate">
-              <option value="auto">Auto</option><option value="72">72 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option>
+            <label class="quest-tools-setting">CPU-Level <select data-quest-control="cpuLevel">
+              <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
             </select></label>
-            <label class="quest-tools-setting">Foveation <select data-quest-control="foveation">
-              <option value="auto">Auto</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            <label class="quest-tools-setting">Foveation (FFR) <select data-quest-control="foveation">
+              <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
             </select></label>
           </div>
-          <button type="button" data-quest-preset="default">Zurücksetzen</button>
         </fieldset>
       </dialog>
     </section>

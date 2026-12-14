@@ -1,57 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Sharper Splats</title>
+  <desc id="description">A cluster of luminous pastel Gaussian splats floating in midnight-indigo space.</desc>
   <defs>
-    <linearGradient id="background" x2="100%" y2="100%">
-      <stop stop-color="#fff5df"/>
-      <stop offset=".49" stop-color="#ffdfeb"/>
-      <stop offset="1" stop-color="#e4d9fc"/>
-    </linearGradient>
-    <radialGradient id="light" cx=".40" cy=".35" r=".63">
-      <stop stop-color="#fffdf3"/>
-      <stop offset="1" stop-color="#fff8f1" stop-opacity="0"/>
+    <radialGradient id="space" cx=".49" cy=".46" r=".72">
+      <stop stop-color="#292747"/>
+      <stop offset=".38" stop-color="#1b1b38"/>
+      <stop offset=".73" stop-color="#101127"/>
+      <stop offset="1" stop-color="#08091b"/>
     </radialGradient>
-    <radialGradient id="violet" cx=".45" cy=".40" r=".60">
-      <stop stop-color="#fff1ff"/>
-      <stop offset=".30" stop-color="#e0b3fa"/>
-      <stop offset=".64" stop-color="#ac75ec" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#b58aef" stop-opacity="0"/>
+    <radialGradient id="atmosphere">
+      <stop stop-color="#948ad0" stop-opacity=".24"/>
+      <stop offset=".42" stop-color="#7d78b5" stop-opacity=".15"/>
+      <stop offset=".75" stop-color="#626397" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#626397" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="pink" cx=".45" cy=".40" r=".60">
-      <stop stop-color="#fff9ee"/>
-      <stop offset=".30" stop-color="#ffc0ca"/>
-      <stop offset=".64" stop-color="#f177ae" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#f6a0c6" stop-opacity="0"/>
+
+    <!-- Each ellipse scales and rotates a sampled Gaussian opacity profile. -->
+    <radialGradient id="lavender">
+      <stop offset="0" stop-color="#f2e7ff" stop-opacity="1"/>
+      <stop offset=".13" stop-color="#e8d7fc" stop-opacity=".93"/>
+      <stop offset=".26" stop-color="#d7bbf6" stop-opacity=".75"/>
+      <stop offset=".39" stop-color="#c5a5f2" stop-opacity=".52"/>
+      <stop offset=".52" stop-color="#b497e9" stop-opacity=".31"/>
+      <stop offset=".65" stop-color="#a78be2" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#a185d9" stop-opacity=".065"/>
+      <stop offset=".89" stop-color="#a185d9" stop-opacity=".021"/>
+      <stop offset="1" stop-color="#a185d9" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="mint" cx=".45" cy=".40" r=".60">
-      <stop stop-color="#f6fff1"/>
-      <stop offset=".30" stop-color="#c1f5db"/>
-      <stop offset=".64" stop-color="#65c8b0" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#91d9c8" stop-opacity="0"/>
+    <radialGradient id="blue">
+      <stop offset="0" stop-color="#eaf7ff" stop-opacity="1"/>
+      <stop offset=".13" stop-color="#d4ebff" stop-opacity=".93"/>
+      <stop offset=".26" stop-color="#b6dafe" stop-opacity=".75"/>
+      <stop offset=".39" stop-color="#9fc6f2" stop-opacity=".52"/>
+      <stop offset=".52" stop-color="#90b5e9" stop-opacity=".31"/>
+      <stop offset=".65" stop-color="#82a4e1" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#7b98d6" stop-opacity=".065"/>
+      <stop offset=".89" stop-color="#7b98d6" stop-opacity=".021"/>
+      <stop offset="1" stop-color="#7b98d6" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="peach" cx=".45" cy=".40" r=".60">
-      <stop stop-color="#fffaf0"/>
-      <stop offset=".30" stop-color="#ffdbad"/>
-      <stop offset=".64" stop-color="#f5a67c" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#ffc3aa" stop-opacity="0"/>
+    <radialGradient id="mint">
+      <stop offset="0" stop-color="#edfff8" stop-opacity="1"/>
+      <stop offset=".13" stop-color="#d2fbef" stop-opacity=".93"/>
+      <stop offset=".26" stop-color="#b3efdf" stop-opacity=".75"/>
+      <stop offset=".39" stop-color="#9cdecf" stop-opacity=".52"/>
+      <stop offset=".52" stop-color="#8acec6" stop-opacity=".31"/>
+      <stop offset=".65" stop-color="#7dbdbd" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#75b0b8" stop-opacity=".065"/>
+      <stop offset=".89" stop-color="#75b0b8" stop-opacity=".021"/>
+      <stop offset="1" stop-color="#75b0b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peach">
+      <stop offset="0" stop-color="#fff5ea" stop-opacity="1"/>
+      <stop offset=".13" stop-color="#ffe8d7" stop-opacity=".93"/>
+      <stop offset=".26" stop-color="#fbd0ba" stop-opacity=".75"/>
+      <stop offset=".39" stop-color="#edb7ad" stop-opacity=".52"/>
+      <stop offset=".52" stop-color="#dfaaa9" stop-opacity=".31"/>
+      <stop offset=".65" stop-color="#d29ca8" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#c78fa6" stop-opacity=".065"/>
+      <stop offset=".89" stop-color="#c78fa6" stop-opacity=".021"/>
+      <stop offset="1" stop-color="#c78fa6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blush">
+      <stop offset="0" stop-color="#fff1f4" stop-opacity="1"/>
+      <stop offset=".13" stop-color="#f9deea" stop-opacity=".93"/>
+      <stop offset=".26" stop-color="#ecc3df" stop-opacity=".75"/>
+      <stop offset=".39" stop-color="#dfa9d1" stop-opacity=".52"/>
+      <stop offset=".52" stop-color="#ce99c8" stop-opacity=".31"/>
+      <stop offset=".65" stop-color="#bc8abf" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#af7eb8" stop-opacity=".065"/>
+      <stop offset=".89" stop-color="#af7eb8" stop-opacity=".021"/>
+      <stop offset="1" stop-color="#af7eb8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pearl">
+      <stop offset="0" stop-color="#fffcf6" stop-opacity=".94"/>
+      <stop offset=".16" stop-color="#fffcf6" stop-opacity=".83"/>
+      <stop offset=".34" stop-color="#fffcf6" stop-opacity=".57"/>
+      <stop offset=".52" stop-color="#fffcf6" stop-opacity=".28"/>
+      <stop offset=".70" stop-color="#fffcf6" stop-opacity=".095"/>
+      <stop offset=".85" stop-color="#fffcf6" stop-opacity=".027"/>
+      <stop offset="1" stop-color="#fffcf6" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <path fill="url(#background)" d="M0 0h512v512H0z"/>
-  <path fill="url(#light)" d="M0 0h512v512H0z"/>
-  <path d="M116 309c-18-28 40-94 121-136s169-50 180-15c12 33-49 90-125 131s-156 51-176 20Z"
-        fill="none" stroke="#fffaf5" stroke-width="3" stroke-opacity=".7"/>
-  <ellipse cx="227" cy="324" rx="100" ry="43" transform="rotate(-27 227 324)" fill="url(#violet)"/>
-  <ellipse cx="287" cy="232" rx="132" ry="76" transform="rotate(-45 287 232)" fill="url(#violet)"/>
-  <ellipse cx="200" cy="225" rx="115" ry="68" transform="rotate(25 200 225)" fill="url(#pink)"/>
-  <ellipse cx="317" cy="285" rx="104" ry="61" transform="rotate(-24 317 285)" fill="url(#mint)"/>
-  <ellipse cx="303" cy="173" rx="77" ry="41" transform="rotate(-43 303 173)" fill="url(#peach)"/>
-  <ellipse cx="175" cy="294" rx="53" ry="28" transform="rotate(29 175 294)" fill="url(#peach)"/>
-  <ellipse cx="296" cy="343" rx="56" ry="29" transform="rotate(-33 296 343)" fill="url(#pink)"/>
-  <ellipse cx="358" cy="198" rx="36" ry="20" transform="rotate(-33 358 198)" fill="url(#mint)"/>
-  <g fill="#fffdf4">
-    <path d="M158 142q4 17 20 20-16 4-20 20-4-16-20-20 16-3 20-20Z"/>
-    <path d="M363 311q3 13 16 16-13 3-16 16-3-13-16-16 13-3 16-16Z"/>
-    <circle cx="210" cy="128" r="5"/>
-    <circle cx="222" cy="372" r="6"/>
-    <circle cx="392" cy="230" r="5"/>
-    <circle cx="122" cy="265" r="4"/>
+
+  <rect width="512" height="512" fill="url(#space)"/>
+  <ellipse rx="254" ry="192" transform="translate(257 254) rotate(-23)" fill="url(#atmosphere)"/>
+
+  <g transform="translate(-26 -26) scale(1.1)">
+    <!-- Dimmer projections establish depth at the edges of the cluster. -->
+    <ellipse rx="185" ry="82" transform="translate(266 250) rotate(-36)" fill="url(#lavender)" opacity=".32"/>
+    <ellipse rx="133" ry="77" transform="translate(256 244) rotate(33)" fill="url(#blue)" opacity=".38"/>
+    <ellipse rx="116" ry="42" transform="translate(185 229) rotate(-10)" fill="url(#lavender)" opacity=".41"/>
+    <ellipse rx="106" ry="48" transform="translate(292 168) rotate(-45)" fill="url(#blue)" opacity=".38"/>
+    <ellipse rx="93" ry="50" transform="translate(340 254) rotate(-43)" fill="url(#mint)" opacity=".34"/>
+    <ellipse rx="101" ry="47" transform="translate(223 331) rotate(-23)" fill="url(#blush)" opacity=".39"/>
+    <ellipse rx="67" ry="28" transform="translate(316 366) rotate(-26)" fill="url(#lavender)" opacity=".44"/>
+    <ellipse rx="40" ry="21" transform="translate(159 168) rotate(33)" fill="url(#blue)" opacity=".51"/>
+    <ellipse rx="34" ry="14" transform="translate(135 279) rotate(-24)" fill="url(#blush)" opacity=".43"/>
+    <ellipse rx="27" ry="13" transform="translate(361 161) rotate(-42)" fill="url(#mint)" opacity=".54"/>
+    <ellipse rx="32" ry="17" transform="translate(378 297) rotate(-38)" fill="url(#blue)" opacity=".44"/>
+    <ellipse rx="30" ry="16" transform="translate(198 359) rotate(-15)" fill="url(#peach)" opacity=".39"/>
+
+    <!-- Overlapping, rotated splats turn through the center of the mark. -->
+    <ellipse rx="108" ry="50" transform="translate(235 179) rotate(44)" fill="url(#lavender)" opacity=".84"/>
+    <ellipse rx="80" ry="28" transform="translate(212 166) rotate(39)" fill="url(#lavender)" opacity=".55"/>
+    <ellipse rx="103" ry="46" transform="translate(317 205) rotate(-49)" fill="url(#blue)" opacity=".9"/>
+    <ellipse rx="64" ry="24" transform="translate(336 183) rotate(-47)" fill="url(#blue)" opacity=".55"/>
+    <ellipse rx="91" ry="38" transform="translate(184 247) rotate(17)" fill="url(#blush)" opacity=".75"/>
+    <ellipse rx="115" ry="61" transform="translate(230 285) rotate(-31)" fill="url(#peach)" opacity=".91"/>
+    <ellipse rx="82" ry="35" transform="translate(191 298) rotate(-37)" fill="url(#peach)" opacity=".72"/>
+    <ellipse rx="92" ry="43" transform="translate(287 321) rotate(-51)" fill="url(#blush)" opacity=".83"/>
+    <ellipse rx="51" ry="21" transform="translate(271 349) rotate(-43)" fill="url(#blush)" opacity=".58"/>
+    <ellipse rx="116" ry="62" transform="translate(323 273) rotate(23)" fill="url(#mint)" opacity=".94"/>
+    <ellipse rx="71" ry="31" transform="translate(348 269) rotate(19)" fill="url(#mint)" opacity=".62"/>
+    <ellipse rx="95" ry="39" transform="translate(251 241) rotate(-34)" fill="url(#lavender)" opacity=".8"/>
+    <ellipse rx="60" ry="23" transform="translate(263 225) rotate(-32)" fill="url(#blue)" opacity=".59"/>
+
+    <!-- Small anisotropic highlights pick out the nearest splat cores. -->
+    <ellipse rx="44" ry="18" transform="translate(217 167) rotate(42)" fill="url(#pearl)" opacity=".56"/>
+    <ellipse rx="49" ry="16" transform="translate(319 192) rotate(-49)" fill="url(#pearl)" opacity=".48"/>
+    <ellipse rx="48" ry="22" transform="translate(237 232) rotate(-33)" fill="url(#pearl)" opacity=".61"/>
+    <ellipse rx="63" ry="25" transform="translate(205 279) rotate(-35)" fill="url(#pearl)" opacity=".65"/>
+    <ellipse rx="54" ry="21" transform="translate(331 263) rotate(21)" fill="url(#pearl)" opacity=".66"/>
+    <ellipse rx="40" ry="16" transform="translate(279 329) rotate(-48)" fill="url(#pearl)" opacity=".54"/>
   </g>
 </svg>

@@ -18,14 +18,14 @@
       });
       window.addEventListener('appinstalled', () => { window.deferredPwaInstallPrompt = null; });
     </script>
-    <script type="module" crossorigin src="./assets/main-BfjoOBba.js"></script>
+    <script type="module" crossorigin src="./assets/main-DHXL-7iV.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-mUfWndvN.js">
-    <link rel="modulepreload" crossorigin href="./assets/user-view-DNzyie4K.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-HaNENlko.js">
+    <link rel="modulepreload" crossorigin href="./assets/user-view-DspX2Ork.js">
     <link rel="modulepreload" crossorigin href="./assets/i18n-DO9_bR-J.js">
-    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CDJagwSD.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DEjNxAzz.js">
     <link rel="modulepreload" crossorigin href="./assets/phone-transfer-CMIsBczt.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BvA4HThn.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-DofmMcUu.css">
   </head>
   <body>
     <section id="vr-launcher" aria-labelledby="vr-launch-title">
@@ -148,9 +148,10 @@
           <legend>Leistung</legend>
           <div class="quest-tools-resolution">
             <label class="quest-tools-setting">Auflösung
-              <select id="quest-resolution-width" aria-describedby="quest-resolution-dimensions">
-                <option value="1680">1680 px</option><option value="2048">2048 px</option>
-                <option value="2560">2560 px</option><option value="3072">3072 px</option>
+              <select id="quest-resolution-width" aria-describedby="quest-resolution-dimensions quest-resolution-limit">
+                <option value="1024">1024 px</option><option value="1280">1280 px</option>
+                <option value="1440">1440 px</option><option value="1680" selected>1680 px</option>
+                <option value="2048">2048 px</option>
               </select>
             </label>
             <div class="quest-tools-aspect" role="group" aria-label="Seitenverhältnis">
@@ -158,6 +159,7 @@
               <label><input type="radio" name="quest-resolution-aspect" value="square"><span>Quadrat</span></label>
             </div>
             <output id="quest-resolution-dimensions" aria-label="Auflösung in Pixeln" for="quest-resolution-width">1680 × 1760 px</output>
+            <small id="quest-resolution-limit">Für WebGPU sind Breiten bis 2048 px wählbar.</small>
           </div>
           <div class="quest-tools-performance-grid">
             <label class="quest-tools-setting">Bildrate <select data-quest-control="refreshRate">

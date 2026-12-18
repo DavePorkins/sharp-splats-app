@@ -1,17 +1,17 @@
 {
-  "_GLTFLoader-BHc_2Srl.js": {
-    "file": "assets/GLTFLoader-BHc_2Srl.js",
+  "_GLTFLoader-DCYffZqx.js": {
+    "file": "assets/GLTFLoader-DCYffZqx.js",
     "name": "GLTFLoader",
     "imports": [
-      "_OrbitControls-CwA9-at2.js",
+      "_OrbitControls-BFWimSvk.js",
       "_i18n-DLDjESga.js"
     ],
     "dynamicImports": [
       "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js"
     ]
   },
-  "_OrbitControls-CwA9-at2.js": {
-    "file": "assets/OrbitControls-CwA9-at2.js",
+  "_OrbitControls-BFWimSvk.js": {
+    "file": "assets/OrbitControls-BFWimSvk.js",
     "name": "OrbitControls"
   },
   "_i18n-DLDjESga.js": {
@@ -26,56 +26,56 @@
     "file": "assets/phone-transfer-CMIsBczt.js",
     "name": "phone-transfer"
   },
-  "_user-view-C9TNR8B9.js": {
-    "file": "assets/user-view-C9TNR8B9.js",
+  "_user-view-B8sCCjij.js": {
+    "file": "assets/user-view-B8sCCjij.js",
     "name": "user-view",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-CwA9-at2.js"
+      "_OrbitControls-BFWimSvk.js"
     ]
   },
   "index.html": {
-    "file": "assets/main-CZ-8-O6J.js",
+    "file": "assets/main-CDh8Si-b.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_user-view-C9TNR8B9.js",
-      "_GLTFLoader-BHc_2Srl.js",
-      "_OrbitControls-CwA9-at2.js",
+      "_user-view-B8sCCjij.js",
+      "_GLTFLoader-DCYffZqx.js",
+      "_OrbitControls-BFWimSvk.js",
       "_phone-transfer-CMIsBczt.js",
       "_i18n-DLDjESga.js"
     ],
     "dynamicImports": [
-      "_user-view-C9TNR8B9.js",
+      "_user-view-B8sCCjij.js",
       "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
       "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
-      "_user-view-C9TNR8B9.js"
+      "_user-view-B8sCCjij.js"
     ],
     "css": [
       "assets/main-DIzGnuaG.css"
     ]
   },
   "mr-lab.html": {
-    "file": "assets/mrLab-CAKQDITK.js",
+    "file": "assets/mrLab-BZ34wtd-.js",
     "name": "mrLab",
     "src": "mr-lab.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_OrbitControls-CwA9-at2.js",
-      "_GLTFLoader-BHc_2Srl.js",
+      "_OrbitControls-BFWimSvk.js",
+      "_GLTFLoader-DCYffZqx.js",
       "_i18n-DLDjESga.js"
     ]
   },
   "node_modules/three/examples/jsm/exporters/GLTFExporter.js": {
-    "file": "assets/GLTFExporter-k0bAO9IT.js",
+    "file": "assets/GLTFExporter-BMj-Dq5w.js",
     "name": "GLTFExporter",
     "src": "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-CwA9-at2.js"
+      "_OrbitControls-BFWimSvk.js"
     ]
   },
   "send.html": {
@@ -90,24 +90,24 @@
     ]
   },
   "share.html": {
-    "file": "assets/share-CzJwyNPH.js",
+    "file": "assets/share-C7FNp0Ev.js",
     "name": "share",
     "src": "share.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
-      "_user-view-C9TNR8B9.js",
-      "_OrbitControls-CwA9-at2.js"
+      "_user-view-B8sCCjij.js",
+      "_OrbitControls-BFWimSvk.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-HUE_mW25.js",
+    "file": "assets/voxel-gpu-clay-mesh-nEjkEk-D.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-CwA9-at2.js",
-      "_GLTFLoader-BHc_2Srl.js",
+      "_OrbitControls-BFWimSvk.js",
+      "_GLTFLoader-DCYffZqx.js",
       "_i18n-DLDjESga.js"
     ]
   }

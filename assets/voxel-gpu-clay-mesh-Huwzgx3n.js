@@ -1,4 +1,4 @@
-import{e as Ye,g as ve,s as vt,V as Xe,ej as Pe,d as Ke,a3 as He,a as wt,e3 as Ct,B as kt,a4 as ge,a1 as Mt}from"./OrbitControls-BDtjVTS8.js";import{V as At,t as Q,ac as St,x as re,r as Ce,bW as Bt,w as Ze,bX as zt,bY as Ut,bZ as Rt,b_ as Et,b$ as ot,D as Te,o as $e,aj as Pt,C as me}from"./mr-tracking-B72fqsgl.js";import"./i18n-tpaz98V8.js";const Tt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
+import{e as Ye,g as ve,s as vt,V as Xe,ej as Pe,d as Ke,a3 as He,a as wt,e3 as Ct,B as kt,a4 as ge,a1 as Mt}from"./OrbitControls-BDtjVTS8.js";import{V as At,t as Q,ac as St,x as re,r as Ce,bX as Bt,w as Ze,bY as zt,bZ as Ut,b_ as Rt,b$ as Et,c0 as ot,D as Te,o as $e,aj as Pt,C as me}from"./mr-tracking-BBuxKKpF.js";import"./i18n-tpaz98V8.js";const Tt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
 // the chunk of its lower endpoint. Negative-halo cells provide the same dual
 // vertices to both owners without sharing mutable vertex slots.
 const C: u32 = 16u;

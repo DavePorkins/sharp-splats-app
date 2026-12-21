@@ -11,8 +11,8 @@
     "file": "assets/modulepreload-polyfill-B5Qt9EMX.js",
     "name": "modulepreload-polyfill"
   },
-  "_mr-tracking-BWFKZ6Pr.js": {
-    "file": "assets/mr-tracking-BWFKZ6Pr.js",
+  "_mr-tracking-CFG7pGAt.js": {
+    "file": "assets/mr-tracking-CFG7pGAt.js",
     "name": "mr-tracking",
     "imports": [
       "_OrbitControls-B3DnL_jJ.js",
@@ -35,14 +35,14 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-Gybl9OsT.js",
+    "file": "assets/main-Cjr0ONJQ.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
+      "_mr-tracking-CFG7pGAt.js",
       "_user-view-BAnNTUqs.js",
-      "_mr-tracking-BWFKZ6Pr.js",
       "_OrbitControls-B3DnL_jJ.js",
       "_phone-transfer-dzJq8fOl.js",
       "_i18n-tpaz98V8.js"
@@ -51,21 +51,22 @@
       "_user-view-BAnNTUqs.js",
       "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
       "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
-      "_user-view-BAnNTUqs.js"
+      "_user-view-BAnNTUqs.js",
+      "src/core/voxel-sculpt-v2/index.js"
     ],
     "css": [
       "assets/main-DIzGnuaG.css"
     ]
   },
   "mr-lab.html": {
-    "file": "assets/mrLab-Lvn6xq_9.js",
+    "file": "assets/mrLab-h8F4rUS5.js",
     "name": "mrLab",
     "src": "mr-lab.html",
     "isEntry": true,
     "imports": [
       "_modulepreload-polyfill-B5Qt9EMX.js",
       "_OrbitControls-B3DnL_jJ.js",
-      "_mr-tracking-BWFKZ6Pr.js",
+      "_mr-tracking-CFG7pGAt.js",
       "_i18n-tpaz98V8.js"
     ]
   },
@@ -100,14 +101,23 @@
       "_OrbitControls-B3DnL_jJ.js"
     ]
   },
+  "src/core/voxel-sculpt-v2/index.js": {
+    "file": "assets/index-BdAKzuHQ.js",
+    "name": "index",
+    "src": "src/core/voxel-sculpt-v2/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_OrbitControls-B3DnL_jJ.js"
+    ]
+  },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {
-    "file": "assets/voxel-gpu-clay-mesh-BTGtL7sD.js",
+    "file": "assets/voxel-gpu-clay-mesh-hDtBrh8X.js",
     "name": "voxel-gpu-clay-mesh",
     "src": "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js",
     "isDynamicEntry": true,
     "imports": [
       "_OrbitControls-B3DnL_jJ.js",
-      "_mr-tracking-BWFKZ6Pr.js",
+      "_mr-tracking-CFG7pGAt.js",
       "_i18n-tpaz98V8.js"
     ]
   }

@@ -1,4 +1,4 @@
-import{e as Ye,g as Ce,s as wt,V as Xe,ej as Ee,d as Ke,a3 as He,a as Ct,e3 as kt,B as Mt,a4 as ge,a1 as At}from"./OrbitControls-CVdtTCvY.js";import{V as St,t as ee,ac as Bt,x as oe,r as Me,bX as zt,w as Ze,bY as Ut,bZ as Rt,b_ as Pt,b$ as Et,c0 as ot,D as Te,o as $e,aj as Tt,C as xe}from"./mr-tracking-c63Nb6Pi.js";import"./i18n-tpaz98V8.js";const Lt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
+import{e as Ye,g as Ce,s as wt,V as Xe,dt as Ee,d as Ke,a3 as He,a as Ct,e4 as kt,B as Mt,a4 as ge,a1 as At}from"./OrbitControls-B3DnL_jJ.js";import{V as St,t as ee,ac as Bt,x as oe,r as Me,bX as zt,w as Ze,bY as Ut,bZ as Rt,b_ as Pt,b$ as Et,c0 as ot,D as Te,o as $e,aj as Tt,C as xe}from"./mr-tracking-C9EpyS3q.js";import"./i18n-tpaz98V8.js";const Lt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
 // the chunk of its lower endpoint. Negative-halo cells provide the same dual
 // vertices to both owners without sharing mutable vertex slots.
 const C: u32 = 16u;
@@ -155,7 +155,7 @@ fn skirtOffset(job: u32, p: vec3i, normal: vec3f) -> vec3f {
   // Keep the extension in the tangent plane, then tuck it half a cell
   // inward. Clamp the combined reach so corners obey the same bound.
   let tangent = offset - dot(offset, normal) * normal;
-  return tangent / max(1.0, length(tangent)) - 0.5 * normal;
+  return tangent / max(1.0, length(tangent) / 1.125) - 0.5 * normal;
 }
 
 fn buildCell(job: u32, cell: u32, p: vec3i) -> CellResult {

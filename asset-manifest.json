@@ -35,7 +35,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-CaPwSskj.js",
+    "file": "assets/main-DQrvO-rl.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
@@ -102,12 +102,18 @@
     ]
   },
   "src/core/voxel-sculpt-v2/index.js": {
-    "file": "assets/index-DWqvaB1H.js",
+    "file": "assets/index-DDQZBC4g.js",
     "name": "index",
     "src": "src/core/voxel-sculpt-v2/index.js",
     "isDynamicEntry": true,
     "imports": [
-      "_OrbitControls-B3DnL_jJ.js"
+      "_OrbitControls-B3DnL_jJ.js",
+      "index.html",
+      "_modulepreload-polyfill-B5Qt9EMX.js",
+      "_mr-tracking-Ph1L2dPd.js",
+      "_i18n-tpaz98V8.js",
+      "_user-view-BAnNTUqs.js",
+      "_phone-transfer-dzJq8fOl.js"
     ]
   },
   "src/core/voxel-sculpt/voxel-gpu-clay-mesh.js": {

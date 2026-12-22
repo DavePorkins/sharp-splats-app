@@ -1,4 +1,4 @@
-import{e as st,g as Ae,s as Lt,V as nt,dt as Ge,d as it,a3 as rt,a as _t,e4 as Gt,B as jt,a4 as be,a1 as Ft}from"./OrbitControls-D6f_Si5i.js";import{V as Ot,C as P,t as ee,ae as Vt,x as ie,bW as ot,r as Be,bX as Dt,w as at,bY as Nt,bZ as we,bN as Ce,b_ as Ue,b$ as qt,c0 as Wt,c1 as xt,D as je,o as ct,c2 as Ke,ak as Jt}from"./mr-tracking-D4VFea96.js";import"./i18n-tpaz98V8.js";const Yt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
+import{e as st,g as Ae,s as Lt,V as nt,dt as Ge,d as it,a3 as rt,a as _t,e4 as Gt,B as jt,a4 as be,a1 as Ft}from"./OrbitControls-D6f_Si5i.js";import{V as Ot,C as P,t as ee,ae as Vt,x as ie,bW as ot,r as Be,bX as Dt,w as at,bY as Nt,bZ as we,bN as Ce,b_ as Ue,b$ as qt,c0 as Wt,c1 as xt,D as je,o as ct,c2 as Ke,ak as Jt}from"./mr-tracking-CIjpuImJ.js";import"./i18n-DXb-L94P.js";const Yt=`// Uniform-grid Surface Nets. The positive sign-changing edge is owned by
 // the chunk of its lower endpoint. Negative-halo cells provide the same dual
 // vertices to both owners without sharing mutable vertex slots.
 const C: u32 = 8u;

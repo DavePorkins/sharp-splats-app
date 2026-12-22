@@ -35,7 +35,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-fBZgQrzB.js",
+    "file": "assets/main-B26B2kgt.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
@@ -102,7 +102,7 @@
     ]
   },
   "src/core/voxel-sculpt-v2/index.js": {
-    "file": "assets/index-B5euMC6v.js",
+    "file": "assets/index-Dce3soxt.js",
     "name": "index",
     "src": "src/core/voxel-sculpt-v2/index.js",
     "isDynamicEntry": true,
